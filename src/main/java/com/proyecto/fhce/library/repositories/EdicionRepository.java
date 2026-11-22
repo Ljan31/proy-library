@@ -20,4 +20,8 @@ public interface EdicionRepository extends JpaRepository<Edicion, Long> {
   @Query("SELECT e FROM Edicion e WHERE e.libro.idLibro = :libroId " +
       "ORDER BY e.anoPublicacion DESC")
   List<Edicion> findByLibroOrderByAnoDesc(@Param("libroId") Long libroId);
+
+  boolean existsByIsbn(String isbn);
+
+  boolean existsByIsbnAndIdEdicionNot(String isbn, Long idEdicion);
 }

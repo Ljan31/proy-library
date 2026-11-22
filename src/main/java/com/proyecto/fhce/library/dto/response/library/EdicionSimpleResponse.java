@@ -5,6 +5,7 @@ public class EdicionSimpleResponse {
   private String editorial;
   private Integer anoPublicacion;
   private String edicion;
+  private String isbn;
   private String imagenPortada;
   private String pdfUrl;
   // Info mínima del libro padre
@@ -82,6 +83,14 @@ public class EdicionSimpleResponse {
 
   public void setIdioma(String idioma) {
     this.idioma = idioma;
+  }
+
+  public String getIsbn() {
+    return isbn;
+  }
+
+  public void setIsbn(String isbn) {
+    this.isbn = isbn;
   }
 
 }

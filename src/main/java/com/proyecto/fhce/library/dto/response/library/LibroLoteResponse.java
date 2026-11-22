@@ -94,6 +94,7 @@ public class LibroLoteResponse {
     private Integer anoPublicacion;
     private String editorial;
     private String edicion;
+    private String isbn;
     private String imagenPortada;
     private String pdfUrl;
     private List<EjemplarLoteResult> ejemplares;
@@ -152,6 +153,14 @@ public class LibroLoteResponse {
 
     public void setEdicion(String edicion) {
       this.edicion = edicion;
+    }
+
+    public String getIsbn() {
+      return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+      this.isbn = isbn;
     }
 
   }

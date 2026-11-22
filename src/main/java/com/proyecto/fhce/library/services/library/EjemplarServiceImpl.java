@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,7 +31,6 @@ import com.proyecto.fhce.library.entities.Prestamo;
 import com.proyecto.fhce.library.entities.Usuario;
 import com.proyecto.fhce.library.enums.EstadoEjemplar;
 import com.proyecto.fhce.library.exception.BusinessException;
-import com.proyecto.fhce.library.exception.DuplicateResourceException;
 import com.proyecto.fhce.library.exception.ResourceNotFoundException;
 import com.proyecto.fhce.library.repositories.BibliotecaRepository;
 import com.proyecto.fhce.library.repositories.EdicionRepository;
@@ -545,6 +543,7 @@ public class EjemplarServiceImpl implements EjemplarService {
       ed.setEditorial(ejemplar.getEdicion().getEditorial());
       ed.setAnoPublicacion(ejemplar.getEdicion().getAnoPublicacion());
       ed.setEdicion(ejemplar.getEdicion().getEdicion());
+      ed.setIsbn(ejemplar.getEdicion().getIsbn());
       ed.setImagenPortada(ejemplar.getEdicion().getImagenPortada());
       ed.setPdfUrl(ejemplar.getEdicion().getPdfUrl());
       // ✅ Datos del libro padre dentro de la edición

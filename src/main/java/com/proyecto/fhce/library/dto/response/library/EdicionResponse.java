@@ -6,6 +6,7 @@ public class EdicionResponse {
   private String editorial;
   private Integer anoPublicacion;
   private String edicion;
+  private String isbn;
   private String imagenPortada;
   private String pdfUrl;
 
@@ -86,6 +87,14 @@ public class EdicionResponse {
 
   public void setPdfUrl(String pdfUrl) {
     this.pdfUrl = pdfUrl;
+  }
+
+  public String getIsbn() {
+    return isbn;
+  }
+
+  public void setIsbn(String isbn) {
+    this.isbn = isbn;
   }
 
 }

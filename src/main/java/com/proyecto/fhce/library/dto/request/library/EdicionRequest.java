@@ -1,6 +1,5 @@
 package com.proyecto.fhce.library.dto.request.library;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -15,6 +14,8 @@ public class EdicionRequest {
 
   @Size(max = 50)
   private String edicion;
+
+  private String isbn;
 
   private String imagenPortada;
 
@@ -69,6 +70,14 @@ public class EdicionRequest {
 
   public void setPdfUrl(String pdfUrl) {
     this.pdfUrl = pdfUrl;
+  }
+
+  public String getIsbn() {
+    return isbn;
+  }
+
+  public void setIsbn(String isbn) {
+    this.isbn = isbn;
   }
 
 }

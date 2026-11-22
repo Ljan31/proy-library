@@ -31,6 +31,9 @@ public class Edicion {
   @Column(length = 50)
   private String edicion;
 
+  @Column(length = 20)
+  private String isbn;
+
   @Column(length = 500)
   private String imagenPortada;
 
@@ -106,6 +109,14 @@ public class Edicion {
 
   public void setPdfUrl(String pdfUrl) {
     this.pdfUrl = pdfUrl;
+  }
+
+  public String getIsbn() {
+    return isbn;
+  }
+
+  public void setIsbn(String isbn) {
+    this.isbn = isbn;
   }
 
 }

@@ -9,6 +9,7 @@ import com.proyecto.fhce.library.entities.*;
 import com.proyecto.fhce.library.enums.EstadoEjemplar;
 import com.proyecto.fhce.library.enums.TipoArchivo;
 import com.proyecto.fhce.library.exception.BusinessException;
+import com.proyecto.fhce.library.exception.DuplicateResourceException;
 import com.proyecto.fhce.library.exception.ResourceNotFoundException;
 import com.proyecto.fhce.library.repositories.*;
 import com.proyecto.fhce.library.security.SecurityService;
@@ -153,6 +154,23 @@ public class LibroLoteService {
         edicion.setAnoPublicacion(item.getAnoPublicacion());
         edicion.setEdicion(item.getEdicion());
         edicion.setEditorial(item.getEditorial());
+
+        // ── Validar ISBN ──────────────────────────────────────
+        if (item.getIsbn() != null && !item.getIsbn().isBlank()) {
+
+          String isbn = item.getIsbn().trim();
+
+          if (edicionRepository.existsByIsbn(isbn)) {
+            throw new DuplicateResourceException(
+                "Ya existe una edición registrada con el ISBN: " + isbn);
+          }
+
+          edicion.setIsbn(isbn);
+
+        } else {
+          edicion.setIsbn(null);
+        }
+
         // ── Portada ──────────────────────────────────────────────────
         MultipartFile portadaFile = archivos.get("portada_" + i);
         if (portadaFile != null && !portadaFile.isEmpty()) {

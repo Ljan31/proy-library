@@ -117,7 +117,7 @@ public class LibroLoteRequest {
 
     @Size(max = 50)
     private String edicion;
-
+    private String isbn;
     @Valid
     private List<EjemplarLoteItem> ejemplares;
 
@@ -167,6 +167,14 @@ public class LibroLoteRequest {
 
     public void setEdicion(String edicion) {
       this.edicion = edicion;
+    }
+
+    public String getIsbn() {
+      return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+      this.isbn = isbn;
     }
 
   }

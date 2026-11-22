@@ -18,6 +18,7 @@ import com.proyecto.fhce.library.entities.Libro;
 import com.proyecto.fhce.library.enums.EstadoEjemplar;
 import com.proyecto.fhce.library.enums.TipoArchivo;
 import com.proyecto.fhce.library.exception.BusinessException;
+import com.proyecto.fhce.library.exception.DuplicateResourceException;
 import com.proyecto.fhce.library.exception.ResourceNotFoundException;
 import com.proyecto.fhce.library.repositories.EdicionRepository;
 import com.proyecto.fhce.library.repositories.EjemplarRepository;
@@ -44,15 +45,26 @@ public class EdicionServiceImpl implements EdicionService {
   }
 
   public EdicionResponse create(EdicionRequest request, MultipartFile portadaFile, MultipartFile pdfFile) {
-    // if (edicionRepository.existsByIsbn(request.getIsbn())) {
-    // throw new DuplicateResourceException("Ya existe una edición con ISBN: " +
-    // request.getIsbn());
-    // }
+    // ── Validar ISBN ──────────────────────────────────────
+    Edicion edicion = new Edicion();
+    if (request.getIsbn() != null && !request.getIsbn().isBlank()) {
+
+      String isbn = request.getIsbn().trim();
+
+      if (edicionRepository.existsByIsbn(isbn)) {
+        throw new DuplicateResourceException(
+            "Ya existe una edición registrada con el ISBN: " + isbn);
+      }
+
+      edicion.setIsbn(isbn);
+
+    } else {
+      edicion.setIsbn(null);
+    }
 
     Libro libro = libroRepository.findById(request.getLibroId())
         .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado con id: " + request.getLibroId()));
 
-    Edicion edicion = new Edicion();
     edicion.setEditorial(request.getEditorial());
     edicion.setAnoPublicacion(request.getAnoPublicacion());
     edicion.setEdicion(request.getEdicion());
@@ -85,7 +97,21 @@ public class EdicionServiceImpl implements EdicionService {
         .orElseThrow(() -> new ResourceNotFoundException("Edición no encontrada con id: " + id));
 
     EdicionResponse valoresAnteriores = mapToResponse(edicion);
+    if (request.getIsbn() != null && !request.getIsbn().isBlank()) {
 
+      String isbn = request.getIsbn().trim();
+
+      if (edicionRepository.existsByIsbnAndIdEdicionNot(
+          isbn, id)) {
+
+        throw new DuplicateResourceException(
+            "Ya existe otra edición con ISBN: " + isbn);
+      }
+
+      edicion.setIsbn(isbn);
+    } else {
+      edicion.setIsbn(null);
+    }
     edicion.setEditorial(request.getEditorial());
     edicion.setAnoPublicacion(request.getAnoPublicacion());
     edicion.setEdicion(request.getEdicion());
@@ -179,6 +205,7 @@ public class EdicionServiceImpl implements EdicionService {
     response.setEditorial(edicion.getEditorial());
     response.setAnoPublicacion(edicion.getAnoPublicacion());
     response.setEdicion(edicion.getEdicion());
+    response.setIsbn(edicion.getIsbn());
     response.setImagenPortada(edicion.getImagenPortada());
     response.setPdfUrl(edicion.getPdfUrl());
 
