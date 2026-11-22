@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -79,7 +78,7 @@ public class LibroServiceImpl implements LibroService {
     libro.setDescripcion(request.getDescripcion());
 
     asignarCategoria(libro, request.getCategoriaId());
-    asignarAutores(libro, request.getAutorIds());
+    asignarAutores(libro, request.getAutorIds(), request.getAutores());
 
     Libro guardado = libroRepository.save(libro);
 
@@ -104,8 +103,10 @@ public class LibroServiceImpl implements LibroService {
     libro.setDescripcion(request.getDescripcion());
 
     asignarCategoria(libro, request.getCategoriaId());
-    asignarAutores(libro, request.getAutorIds());
-    asignarAutoresNuevos(libro, request.getAutores());
+    asignarAutores(
+        libro,
+        request.getAutorIds(),
+        request.getAutores());
 
     Libro actualizado = libroRepository.save(libro);
 
@@ -299,6 +300,7 @@ public class LibroServiceImpl implements LibroService {
       er.setEditorial(ed.getEditorial());
       er.setAnoPublicacion(ed.getAnoPublicacion());
       er.setEdicion(ed.getEdicion());
+      er.setIsbn(ed.getIsbn());
       er.setImagenPortada(ed.getImagenPortada());
       er.setPdfUrl(ed.getPdfUrl());
       return er;
@@ -352,38 +354,38 @@ public class LibroServiceImpl implements LibroService {
     }
   }
 
-  private void asignarAutores(Libro libro, List<Long> autorIds) {
-    if (autorIds == null || autorIds.isEmpty()) {
-      libro.setAutores(new ArrayList<>());
-      return;
-    }
-    List<Autor> autores = autorRepository.findAllById(autorIds);
-    libro.setAutores(autores);
-  }
-
-  private void asignarAutoresNuevos(Libro libro, List<AutorItem> autores) {
+  private void asignarAutores(
+      Libro libro,
+      List<Long> autorIds,
+      List<AutorItem> autoresNuevos) {
     List<Autor> autoresFinales = new ArrayList<>();
-    if (autores != null && !autores.isEmpty()) {
 
-      for (LibroLoteRequest.AutorItem item : autores) {
+    // 1. Agregar autores existentes
+    if (autorIds != null && !autorIds.isEmpty()) {
+      autoresFinales.addAll(autorRepository.findAllById(autorIds));
+    }
 
-        // ⚠️ Como NO es obligatorio, lo validamos manualmente
+    // 2. Agregar autores nuevos
+    if (autoresNuevos != null && !autoresNuevos.isEmpty()) {
+      for (AutorItem item : autoresNuevos) {
+
         if (item.getNombre() == null || item.getNombre().isBlank()) {
-          continue; // ignora autores vacíos
+          continue;
         }
 
-        // 🔥 evitar duplicados (muy importante)
         Autor autor = autorRepository
-            .findByNombreIgnoreCase(item.getNombre())
+            .findByNombreIgnoreCase(item.getNombre().trim())
             .orElseGet(() -> {
               Autor nuevo = new Autor();
-              nuevo.setNombre(item.getNombre());
+              nuevo.setNombre(item.getNombre().trim());
               return autorRepository.save(nuevo);
             });
 
         autoresFinales.add(autor);
       }
     }
+
+    // 3. Asignar todos los autores juntos
     libro.setAutores(autoresFinales);
   }
 
