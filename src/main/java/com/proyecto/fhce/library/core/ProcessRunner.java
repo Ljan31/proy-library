@@ -32,7 +32,11 @@ public final class ProcessRunner {
       outFile = stdoutTo != null ? stdoutTo : Files.createTempFile("bk-out-", ".log");
       ProcessBuilder pb = new ProcessBuilder(command);
       pb.environment().putAll(env);
-      pb.redirectInput(ProcessBuilder.Redirect.from(new java.io.File("/dev/null")));
+      pb.redirectInput(ProcessBuilder.Redirect.from(
+          new java.io.File(
+              System.getProperty("os.name").toLowerCase().contains("win")
+                  ? "NUL"
+                  : "/dev/null")));
       pb.redirectOutput(outFile.toFile());
       pb.redirectError(errFile.toFile());
       Process p = pb.start();
