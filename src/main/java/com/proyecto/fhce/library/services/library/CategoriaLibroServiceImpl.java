@@ -55,7 +55,7 @@ public class CategoriaLibroServiceImpl implements CategoriaLibroService {
     CategoriaLibro saved = categoriaRepository.save(categoria);
 
     auditoriaService.registrar("CREAR_CATEGORIA", "libros_categorias",
-        saved.getId_categoria(), null, saved.getNombre_categoria());
+        saved.getId_categoria(), null, saved.getNombre_categoria(), null);
 
     return mapToResponse(saved);
   }
@@ -82,7 +82,7 @@ public class CategoriaLibroServiceImpl implements CategoriaLibroService {
     CategoriaLibro updated = categoriaRepository.save(categoria);
 
     auditoriaService.registrar("ACTUALIZAR_CATEGORIA", "libros_categorias",
-        updated.getId_categoria(), nombreAnterior, updated.getNombre_categoria());
+        updated.getId_categoria(), nombreAnterior, updated.getNombre_categoria(), null);
 
     return mapToResponse(updated);
   }
@@ -103,7 +103,7 @@ public class CategoriaLibroServiceImpl implements CategoriaLibroService {
     categoriaRepository.delete(categoria);
 
     auditoriaService.registrar("ELIMINAR_CATEGORIA", "libros_categorias",
-        categoria.getId_categoria(), categoria.getNombre_categoria(), null);
+        categoria.getId_categoria(), categoria.getNombre_categoria(), null, null);
   }
 
   @Transactional(readOnly = true)

@@ -53,7 +53,7 @@ public class ConfiguracionPrestamoService {
         "configuracion_prestamo",
         guardada.getIdConfig(),
         null,
-        mapToAuditoria(guardada));
+        mapToAuditoria(guardada), request.getBibliotecaId());
 
     return mapper.toResponseDTO(guardada);
   }
@@ -72,7 +72,7 @@ public class ConfiguracionPrestamoService {
         "configuracion_prestamo",
         id,
         datosAnteriores,
-        datosNuevos);
+        datosNuevos, existente.getBiblioteca().getIdBiblioteca());
     return mapper.toResponseDTO(existente);
   }
 
@@ -80,12 +80,13 @@ public class ConfiguracionPrestamoService {
   public void eliminar(Long id) {
     ConfiguracionPrestamo existente = buscarConfiguracionOLanzarError(id);
     configuracionRepository.delete(buscarConfiguracionOLanzarError(id));
+    Long idBib = existente.getBiblioteca().getIdBiblioteca();
     auditoriaService.registrar(
         "ELIMINAR",
         "configuracion_prestamo",
         id,
         existente.toString(),
-        null);
+        null, idBib);
   }
 
   public ConfiguracionPrestamoResponseDTO buscarPorId(Long id) {

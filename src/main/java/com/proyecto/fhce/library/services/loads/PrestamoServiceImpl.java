@@ -365,7 +365,7 @@ public class PrestamoServiceImpl implements PrestamoService {
 
     // // Audit
     auditoriaService.registrar("CREAR_PRESTAMO", "Prestamos", saved.getIdPrestamo(),
-        null, "Préstamo creado para usuario: " + usuario.getUsername());
+        null, "Préstamo creado para usuario: " + usuario.getUsername(), request.getBibliotecaId());
 
     // // Notification
     // notificacionService.enviarNotificacionPrestamo(saved);
@@ -471,7 +471,7 @@ public class PrestamoServiceImpl implements PrestamoService {
     // // Audit
     auditoriaService.registrar("DEVOLUCION_PRESTAMO", "Prestamos", updated.getIdPrestamo(),
         valoresAnteriores,
-        valoresNuevos);
+        valoresNuevos, prestamo.getBiblioteca().getIdBiblioteca());
 
     // // Notification
     // notificacionService.enviarNotificacionDevolucion(updated);
@@ -563,7 +563,8 @@ public class PrestamoServiceImpl implements PrestamoService {
     // // Audit
     auditoriaService.registrar("RENOVAR_PRESTAMO", "Prestamos", renewed.getIdPrestamo(),
         null, "Renovación #" + renewed.getRenovaciones() + ": " +
-            request.getMotivo());
+            request.getMotivo(),
+        prestamo.getBiblioteca().getIdBiblioteca());
 
     // // Notification
     // notificacionService.enviarNotificacionRenovacion(renewed);

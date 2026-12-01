@@ -141,7 +141,7 @@ public class SolicitudCertificadoService {
         "SolicitudesCertificado",
         saved.getId(),
         null,
-        mapAuditoria(saved));
+        mapAuditoria(saved), request.getBibliotecaId());
     enviarNotificacionesEncargados(saved, biblioteca);
     return mapToResponse(saved);
   }
@@ -245,7 +245,7 @@ public class SolicitudCertificadoService {
         "SolicitudesCertificado",
         actualizada.getId(),
         valoresAnteriores,
-        mapAuditoria(actualizada));
+        mapAuditoria(actualizada), solicitud.getBiblioteca().getIdBiblioteca());
 
     // Preparar notificación al solicitante
     String email = actualizada.getEmail();
@@ -324,7 +324,7 @@ public class SolicitudCertificadoService {
         "SolicitudesCertificado",
         actualizada.getId(),
         valoresAnteriores,
-        mapAuditoria(actualizada));
+        mapAuditoria(actualizada), solicitud.getBiblioteca().getIdBiblioteca());
     String email = actualizada.getEmail();
 
     if (email != null && !email.isBlank()) {

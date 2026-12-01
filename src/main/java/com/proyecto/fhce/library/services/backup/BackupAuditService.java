@@ -34,7 +34,7 @@ public class BackupAuditService {
     log.info("action={} backupId={} user={} details={}", action, backupId, currentUser(), details);
     if (RequestContextHolder.getRequestAttributes() != null) {
       try {
-        auditoria.registrar(action, "backups", backupId, null, details);
+        auditoria.registrar(action, "backups", backupId, null, details, null);
       } catch (RuntimeException e) {
         log.warn("No se pudo escribir en audit_logs para {}", action);
       }

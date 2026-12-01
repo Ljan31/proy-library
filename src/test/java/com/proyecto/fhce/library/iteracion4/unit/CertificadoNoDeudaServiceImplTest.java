@@ -199,7 +199,7 @@ class CertificadoNoDeudaServiceImplTest {
     assertThat(cap.getValue().getCi()).isEqualTo("1000001");
     assertThat(cap.getValue().getAtendidoPor()).isSameAs(admin);
     verify(auditoriaService).registrar(eq("GENERAR_CERTIFICADO"), eq("certificados_sin_deuda"), any(), any(),
-        any());
+        any(), any());
   }
 
   @Test
@@ -539,7 +539,7 @@ class CertificadoNoDeudaServiceImplTest {
 
     assertThat(r.getEstadoCertificado()).isEqualTo(EstadoCertificado.ANULADO);
     verify(auditoriaService).registrar(eq("ANULAR_CERTIFICADO"), eq("certificados_sin_deuda"), eq(50L), any(),
-        any());
+        any(), any());
   }
 
   @Test

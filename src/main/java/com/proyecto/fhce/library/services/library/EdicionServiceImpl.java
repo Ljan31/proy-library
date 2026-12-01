@@ -87,7 +87,7 @@ public class EdicionServiceImpl implements EdicionService {
         "Ediciones",
         guardada.getIdEdicion(),
         null,
-        valoresNuevos);
+        valoresNuevos, libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
 
     return valoresNuevos;
   }
@@ -142,7 +142,8 @@ public class EdicionServiceImpl implements EdicionService {
         "Ediciones",
         actualizada.getIdEdicion(),
         valoresAnteriores,
-        valoresNuevos);
+        valoresNuevos,
+        edicion.getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
 
     return valoresNuevos;
   }
@@ -189,14 +190,21 @@ public class EdicionServiceImpl implements EdicionService {
           edicion.getPdfUrl(),
           TipoArchivo.PDFS);
     }
+    Long idBib = null;
 
+    if (edicion.getEjemplares() != null && !edicion.getEjemplares().isEmpty()) {
+      idBib = edicion.getEjemplares()
+          .get(0)
+          .getBiblioteca()
+          .getIdBiblioteca();
+    }
     edicionRepository.delete(edicion);
     auditoriaService.registrar(
         "ELIMINAR_EDICION",
         "Ediciones",
         edicion.getIdEdicion(),
         valoresAnteriores,
-        null);
+        null, idBib);
   }
 
   private EdicionResponse mapToResponse(Edicion edicion) {

@@ -61,7 +61,8 @@ public class UsuarioCarreraService {
     auditoriaService.registrar("ASIGNAR_USER_CARRERA", "Usuarios_carreras",
         saved.getId(), null,
         "Usuario: " + usuario.getUsername() + " - Carrera: " +
-            carrera.getNombre_carrera());
+            carrera.getNombre_carrera(),
+        null);
 
     return mapToResponse(saved);
   }
@@ -79,7 +80,7 @@ public class UsuarioCarreraService {
     }
 
     auditoriaService.registrar("ACTUALIZAR_MATRICULA", "Usuarios_carreras",
-        usuarioCarrera.getId(), usuarioCarrera.getMatricula(), request.getMatricula());
+        usuarioCarrera.getId(), usuarioCarrera.getMatricula(), request.getMatricula(), null);
 
     UsuarioCarrera updated = usuarioCarreraRepository.save(usuarioCarrera);
 
@@ -97,7 +98,7 @@ public class UsuarioCarreraService {
         usuarioCarrera.getId(),
         "Usuario: " + usuarioCarrera.getUsuario().getUsername() +
             " - Carrera: " + usuarioCarrera.getCarrera().getNombre_carrera(),
-        null);
+        null, null);
   }
 
   @Transactional(readOnly = true)

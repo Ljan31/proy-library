@@ -106,7 +106,7 @@ class ConfiguracionPrestamoServiceTest {
     assertThat(r.getNombreBiblioteca()).isEqualTo("Central");
     verify(auditoriaService).registrar(org.mockito.ArgumentMatchers.eq("CREAR"),
         org.mockito.ArgumentMatchers.eq("configuracion_prestamo"),
-        org.mockito.ArgumentMatchers.eq(10L), isNull(), any());
+        org.mockito.ArgumentMatchers.eq(10L), isNull(), any(), any());
   }
 
   @Test
@@ -176,7 +176,7 @@ class ConfiguracionPrestamoServiceTest {
 
     verify(repo).delete(c);
     verify(auditoriaService).registrar(org.mockito.ArgumentMatchers.eq("ELIMINAR"), any(), anyLong(), any(),
-        isNull());
+        isNull(), any());
   }
 
   @Test

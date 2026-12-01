@@ -3,7 +3,9 @@ package com.proyecto.fhce.library.controllers;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,8 +14,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.proyecto.fhce.library.dto.AuditoriaFiltro;
 import com.proyecto.fhce.library.dto.response.ApiResponse;
 import com.proyecto.fhce.library.dto.response.AuditoriaResponse;
+import com.proyecto.fhce.library.dto.response.PageResponse;
+import com.proyecto.fhce.library.dto.response.PageResponseA;
+import com.proyecto.fhce.library.enums.ActorTipo;
 import com.proyecto.fhce.library.services.AuditoriaService;
 
 @RestController
@@ -97,5 +103,22 @@ public class AuditoriaController {
 
     return ResponseEntity.ok(
         ApiResponse.success(auditorias));
+  }
+
+  @GetMapping("/buscar")
+  public ResponseEntity<ApiResponse<PageResponseA<AuditoriaResponse>>> buscar(
+      @RequestParam(required = false) Long usuarioId,
+      @RequestParam(required = false) String tabla,
+      @RequestParam(required = false) Long idRegistro,
+      @RequestParam(required = false) String accion,
+      @RequestParam(required = false) Long bibliotecaId,
+      @RequestParam(required = false) ActorTipo actorTipo,
+      @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE_TIME) LocalDateTime desde,
+      @RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE_TIME) LocalDateTime hasta,
+      Pageable pageable) {
+
+    var filtro = new AuditoriaFiltro(usuarioId, tabla, idRegistro, accion,
+        bibliotecaId, actorTipo, desde, hasta);
+    return ResponseEntity.ok(ApiResponse.success(auditoriaService.buscar(filtro, pageable)));
   }
 }

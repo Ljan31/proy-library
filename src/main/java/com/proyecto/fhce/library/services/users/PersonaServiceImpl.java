@@ -59,7 +59,7 @@ public class PersonaServiceImpl implements PersonaService {
         "Personas",
         saved.getId_persona(),
         null,
-        response);
+        response, null);
     return mapToResponse(saved);
   }
 
@@ -102,7 +102,7 @@ public class PersonaServiceImpl implements PersonaService {
         "personas",
         updated.getId_persona(),
         valoresAnteriores,
-        valoresNuevos);
+        valoresNuevos, null);
     return mapToResponse(updated);
   }
 
@@ -121,7 +121,7 @@ public class PersonaServiceImpl implements PersonaService {
         "personas",
         persona.getId_persona(),
         valoresAnteriores,
-        null);
+        null, null);
   }
 
   public PersonaResponse findById(Long id) {

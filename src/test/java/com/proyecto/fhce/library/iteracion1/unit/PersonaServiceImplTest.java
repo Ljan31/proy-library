@@ -75,7 +75,7 @@ class PersonaServiceImplTest {
     assertThat(response.getId_persona()).isEqualTo(7L);
     assertThat(response.getNombreCompleto()).isEqualTo("Maria Quispe Mamani");
     assertThat(response.getCi()).isEqualTo("1234567");
-    verify(auditoriaService).registrar(eq("CREAR"), eq("Personas"), eq(7L), isNull(), any());
+    verify(auditoriaService).registrar(eq("CREAR"), eq("Personas"), eq(7L), isNull(), any(), any());
   }
 
   @Test
@@ -168,7 +168,7 @@ class PersonaServiceImplTest {
     service.delete(1L);
 
     verify(personaRepository).delete(existente);
-    verify(auditoriaService).registrar(eq("ELIMINAR"), eq("personas"), eq(1L), any(), isNull());
+    verify(auditoriaService).registrar(eq("ELIMINAR"), eq("personas"), eq(1L), any(), isNull(), any());
   }
 
   @Test

@@ -141,7 +141,7 @@ class UserServiceImplTest {
 
     assertThat(response.getId_usuario()).isEqualTo(10L);
     assertThat(response.getUsername()).isEqualTo("analopez");
-    verify(auditoriaService).registrar(eq("CREAR_USUARIO"), eq("usuarios"), eq(10L), isNull(), any());
+    verify(auditoriaService).registrar(eq("CREAR_USUARIO"), eq("usuarios"), eq(10L), isNull(), any(), any());
   }
 
   @Test
@@ -270,7 +270,7 @@ class UserServiceImplTest {
     assertThat(p.getCelular()).isEqualTo("77777777");
     assertThat(p.getApellido_pat()).isEqualTo("Perez"); // intacto
     assertThat(existente.getUsername()).isEqualTo("juan"); // intacto
-    verify(auditoriaService).registrar(eq("ACTUALIZAR_USUARIO"), eq("usuarios"), eq(1L), any(), any());
+    verify(auditoriaService).registrar(eq("ACTUALIZAR_USUARIO"), eq("usuarios"), eq(1L), any(), any(), any());
   }
 
   @Test
@@ -330,7 +330,7 @@ class UserServiceImplTest {
 
     assertThat(u.getPassword()).isEqualTo("NUEVO_HASH");
     verify(usuarioRepository).save(u);
-    verify(auditoriaService).registrar(eq("CAMBIAR_PASSWORD"), eq("usuarios"), eq(1L), isNull(), any());
+    verify(auditoriaService).registrar(eq("CAMBIAR_PASSWORD"), eq("usuarios"), eq(1L), isNull(), any(), any());
   }
 
   // ---------- adminResetPassword ----------
@@ -359,7 +359,8 @@ class UserServiceImplTest {
     assertThat(response.getTemporaryPassword()).hasSize(8);
     verify(passwordEncoder).encode(response.getTemporaryPassword());
     assertThat(est.getPassword()).isEqualTo("HASH_TEMPORAL");
-    verify(auditoriaService).registrar(eq("RESTABLECER_PASSWORD_ADMIN"), eq("usuarios"), eq(2L), isNull(), any());
+    verify(auditoriaService).registrar(eq("RESTABLECER_PASSWORD_ADMIN"), eq("usuarios"), eq(2L), isNull(), any(),
+        any());
   }
 
   // ---------- toggleEnabled ----------
@@ -374,7 +375,7 @@ class UserServiceImplTest {
     service.toggleEnabled(3L);
 
     assertThat(u.isEnabled()).isFalse();
-    verify(auditoriaService).registrar("DESACTIVAR_USUARIO", "usuarios", 3L, "enabled=true", "enabled=false");
+    verify(auditoriaService).registrar("DESACTIVAR_USUARIO", "usuarios", 3L, "enabled=true", "enabled=false", any());
   }
 
   @Test
@@ -388,7 +389,7 @@ class UserServiceImplTest {
     service.toggleEnabled(3L);
 
     assertThat(u.isEnabled()).isTrue();
-    verify(auditoriaService).registrar("ACTIVAR_USUARIO", "usuarios", 3L, "enabled=false", "enabled=true");
+    verify(auditoriaService).registrar("ACTIVAR_USUARIO", "usuarios", 3L, "enabled=false", "enabled=true", any());
   }
 
   // ---------- delete ----------
@@ -429,7 +430,7 @@ class UserServiceImplTest {
     service.delete(4L);
 
     verify(usuarioRepository).delete(u);
-    verify(auditoriaService).registrar(eq("ELIMINAR_USUARIO"), eq("usuarios"), eq(4L), any(), isNull());
+    verify(auditoriaService).registrar(eq("ELIMINAR_USUARIO"), eq("usuarios"), eq(4L), any(), isNull(), any());
   }
 
   // ---------- consultas ----------

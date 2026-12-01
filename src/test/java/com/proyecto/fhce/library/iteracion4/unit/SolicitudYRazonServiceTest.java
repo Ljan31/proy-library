@@ -167,7 +167,7 @@ class SolicitudYRazonServiceTest {
     assertThat(r.getRazonNombre()).isEqualTo("Titulación");
     assertThat(r.getBibliotecaNombre()).isEqualTo("Central");
     assertThat(r.getCi()).isEqualTo("1000001");
-    verify(auditoriaService).registrar(eq("CREAR_SOLICITUD_CERTIFICADO"), any(), any(), any(), any());
+    verify(auditoriaService).registrar(eq("CREAR_SOLICITUD_CERTIFICADO"), any(), any(), any(), any(), any());
   }
 
   @Test
@@ -312,7 +312,7 @@ class SolicitudYRazonServiceTest {
     assertThat(s.getFechaRespuesta()).isNotNull();
     assertThat(s.getObservacionRespuesta()).isEqualTo("Sin deudas");
     assertThat(r.getAtendidoPorId()).isEqualTo(2L);
-    verify(auditoriaService).registrar(eq("APROBAR_SOLICITUD_CERTIFICADO"), any(), any(), any(), any());
+    verify(auditoriaService).registrar(eq("APROBAR_SOLICITUD_CERTIFICADO"), any(), any(), any(), any(), any());
   }
 
   @Test
@@ -326,7 +326,7 @@ class SolicitudYRazonServiceTest {
 
     assertThat(r.getEstado()).isEqualTo("RECHAZADA");
     assertThat(s.getObservacionRespuesta()).isEqualTo("Tiene deuda");
-    verify(auditoriaService).registrar(eq("RECHAZAR_SOLICITUD_CERTIFICADO"), any(), any(), any(), any());
+    verify(auditoriaService).registrar(eq("RECHAZAR_SOLICITUD_CERTIFICADO"), any(), any(), any(), any(), any());
   }
 
   @Test
@@ -424,7 +424,7 @@ class SolicitudYRazonServiceTest {
     ArgumentCaptor<RazonCertificado> cap = ArgumentCaptor.forClass(RazonCertificado.class);
     verify(razonRepository).save(cap.capture());
     assertThat(cap.getValue().getRequisitos()).isEqualTo("[\"CI\",\"Matrícula\"]");
-    verify(auditoriaService).registrar(eq("CREAR_RAZON_CERTIFICADO"), any(), eq(8L), any(), any());
+    verify(auditoriaService).registrar(eq("CREAR_RAZON_CERTIFICADO"), any(), eq(8L), any(), any(), any());
   }
 
   @Test
@@ -457,7 +457,7 @@ class SolicitudYRazonServiceTest {
     razones.eliminar(3L);
 
     verify(razonRepository).delete(razon);
-    verify(auditoriaService).registrar(eq("ELIMINAR_RAZON_CERTIFICADO"), any(), eq(3L), any(), any());
+    verify(auditoriaService).registrar(eq("ELIMINAR_RAZON_CERTIFICADO"), any(), eq(3L), any(), any(), any());
   }
 
   @Test

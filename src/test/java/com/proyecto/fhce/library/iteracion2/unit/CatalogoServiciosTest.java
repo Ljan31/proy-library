@@ -105,7 +105,7 @@ class CatalogoServiciosTest {
       assertThat(response.getIdLibro()).isEqualTo(100L);
       assertThat(response.getTitulo()).isEqualTo("Cien años de soledad");
       assertThat(response.getCategoria().getNombre_categoria()).isEqualTo("Literatura");
-      verify(auditoriaService).registrar(eq("CREAR_LIBRO"), any(), eq(100L), isNull(), any());
+      verify(auditoriaService).registrar(eq("CREAR_LIBRO"), any(), eq(100L), isNull(), any(), any());
     }
 
     @Test
@@ -183,7 +183,7 @@ class CatalogoServiciosTest {
       service.delete(1L);
 
       verify(libroRepository).delete(l);
-      verify(auditoriaService).registrar(eq("ELIMINAR_LIBRO"), any(), eq(1L), any(), isNull());
+      verify(auditoriaService).registrar(eq("ELIMINAR_LIBRO"), any(), eq(1L), any(), isNull(), isNull());
     }
   }
 
@@ -234,7 +234,7 @@ class CatalogoServiciosTest {
 
       assertThat(r.getId_categoria()).isEqualTo(3L);
       assertThat(r.getCodigo_dewey()).isEqualTo("800");
-      verify(auditoriaService).registrar(eq("CREAR_CATEGORIA"), any(), eq(3L), isNull(), any());
+      verify(auditoriaService).registrar(eq("CREAR_CATEGORIA"), any(), eq(3L), isNull(), any(), any());
     }
 
     @Test

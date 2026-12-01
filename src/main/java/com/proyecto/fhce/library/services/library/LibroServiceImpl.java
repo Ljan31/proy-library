@@ -87,7 +87,8 @@ public class LibroServiceImpl implements LibroService {
         "Libros",
         guardado.getIdLibro(),
         null,
-        mapToAuditoria(guardado));
+        mapToAuditoria(guardado),
+        libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
 
     return mapToResponse(guardado);
   }
@@ -115,7 +116,8 @@ public class LibroServiceImpl implements LibroService {
         "Libros",
         actualizado.getIdLibro(),
         anterior,
-        mapToAuditoria(actualizado));
+        mapToAuditoria(actualizado),
+        libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
 
     return mapToResponse(actualizado);
   }
@@ -265,7 +267,8 @@ public class LibroServiceImpl implements LibroService {
     }
 
     Map<String, Object> anterior = mapToAuditoria(libro);
-
+    // Long idbib =
+    // libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca();
     libroRepository.delete(libro);
 
     auditoriaService.registrar(
@@ -273,6 +276,7 @@ public class LibroServiceImpl implements LibroService {
         "Libros",
         id,
         anterior,
+        null,
         null);
 
   }

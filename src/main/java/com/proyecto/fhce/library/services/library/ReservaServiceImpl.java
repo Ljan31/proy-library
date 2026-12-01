@@ -346,7 +346,8 @@ public class ReservaServiceImpl implements ReservaService {
         Map.of("estado", estadoAnterior.name()),
         Map.of(
             "estado", updated.getEstadoReserva().name(),
-            "prestamoId", prestamoResponse.getId_prestamo()));
+            "prestamoId", prestamoResponse.getId_prestamo()),
+        reserva.getBiblioteca().getIdBiblioteca());
     // return reservaMapper.toResponse(updated);
     return prestamoResponse;
   }

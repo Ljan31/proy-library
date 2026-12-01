@@ -106,7 +106,7 @@ public class EjemplarServiceImpl implements EjemplarService {
 
     EjemplarAuditoriaResponse valoresNuevos = mapToAuditoriaResponse(saved);
     auditoriaService.registrar("CREATE_EJEMPLAR", "Ejemplares",
-        saved.getIdEjemplar(), null, valoresNuevos);
+        saved.getIdEjemplar(), null, valoresNuevos, biblioteca.getIdBiblioteca());
 
     return mapToResponse(saved);
   }
@@ -148,7 +148,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     Ejemplar updated = ejemplarRepository.save(ejemplar);
     EjemplarAuditoriaResponse nuevo = mapToAuditoriaResponse(updated);
     auditoriaService.registrar("ACTUALIZAR_EJEMPLAR", "Ejemplares",
-        updated.getIdEjemplar(), anterior, nuevo);
+        updated.getIdEjemplar(), anterior, nuevo, request.getBibliotecaId());
 
     return mapToResponse(updated);
   }
@@ -169,7 +169,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     registrarCambioEstado(updated, estadoAnterior, request.getNuevoEstado(), request.getMotivo());
 
     auditoriaService.registrar("ACTUALIZAR_ESTADO_EJEMPLAR", "Ejemplares",
-        updated.getIdEjemplar(), estadoAnterior, request.getNuevoEstado());
+        updated.getIdEjemplar(), estadoAnterior, request.getNuevoEstado(), ejemplar.getBiblioteca().getIdBiblioteca());
 
     return mapToResponse(updated);
   }
@@ -187,7 +187,8 @@ public class EjemplarServiceImpl implements EjemplarService {
         "Ejemplares",
         ejemplar.getIdEjemplar(),
         anterior,
-        ejemplar.getEstadoEjemplar());
+        ejemplar.getEstadoEjemplar(),
+        ejemplar.getBiblioteca().getIdBiblioteca());
   }
 
   public void darDeBaja(Long id, String motivo) {
@@ -210,7 +211,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     registrarCambioEstado(ejemplar, estadoAnterior, EstadoEjemplar.BAJA, motivo);
 
     auditoriaService.registrar("DARBAJA_EJEMPLAR", "Ejemplares",
-        ejemplar.getIdEjemplar(), null, "Motivo: " + motivo);
+        ejemplar.getIdEjemplar(), null, "Motivo: " + motivo, ejemplar.getBiblioteca().getIdBiblioteca());
   }
 
   public void reportarPerdido(Long id, String motivo) {
@@ -228,7 +229,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     registrarCambioEstado(ejemplar, estadoAnterior, EstadoEjemplar.PERDIDO, motivo);
 
     auditoriaService.registrar("REPORTAR_PERDIDA_EJEMPLAR", "Ejemplares",
-        ejemplar.getIdEjemplar(), null, "Motivo: " + motivo);
+        ejemplar.getIdEjemplar(), null, "Motivo: " + motivo, ejemplar.getBiblioteca().getIdBiblioteca());
   }
 
   @Transactional
@@ -274,7 +275,7 @@ public class EjemplarServiceImpl implements EjemplarService {
         "Ejemplares",
         actualizado.getIdEjemplar(),
         estadoAnterior,
-        EstadoEjemplar.DISPONIBLE);
+        EstadoEjemplar.DISPONIBLE, ejemplar.getBiblioteca().getIdBiblioteca());
 
     return mapToResponse(actualizado);
   }
@@ -455,13 +456,15 @@ public class EjemplarServiceImpl implements EjemplarService {
           "No se puede eliminar un ejemplar con reservas registradas");
     }
     EjemplarAuditoriaResponse valoresAnteriores = mapToAuditoriaResponse(ejemplar);
+    Long idBib = ejemplar.getBiblioteca().getIdBiblioteca();
     ejemplarRepository.delete(ejemplar);
     auditoriaService.registrar(
         "ELIMINAR_EJEMPLAR",
         "Ejemplares",
         id,
         valoresAnteriores,
-        null);
+        null,
+        idBib);
   }
 
   private void validarCambioEstado(Ejemplar ejemplar, EstadoEjemplar nuevoEstado) {

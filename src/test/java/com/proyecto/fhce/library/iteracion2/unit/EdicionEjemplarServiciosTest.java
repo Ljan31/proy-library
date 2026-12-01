@@ -62,12 +62,18 @@ class EdicionEjemplarServiciosTest {
   @DisplayName("EdicionServiceImpl")
   class Ediciones {
 
-    @Mock EdicionRepository edicionRepository;
-    @Mock LibroRepository libroRepository;
-    @Mock EjemplarRepository ejemplarRepository;
-    @Mock StorageService storageService;
-    @Mock AuditoriaService auditoriaService;
-    @InjectMocks EdicionServiceImpl service;
+    @Mock
+    EdicionRepository edicionRepository;
+    @Mock
+    LibroRepository libroRepository;
+    @Mock
+    EjemplarRepository ejemplarRepository;
+    @Mock
+    StorageService storageService;
+    @Mock
+    AuditoriaService auditoriaService;
+    @InjectMocks
+    EdicionServiceImpl service;
 
     private EdicionRequest request(Long libroId) {
       EdicionRequest r = new EdicionRequest();
@@ -107,7 +113,7 @@ class EdicionEjemplarServiciosTest {
       assertThat(r.getAnoPublicacion()).isEqualTo(1967);
       assertThat(r.getLibro().getTitulo()).isEqualTo("Cien años de soledad");
       assertThat(r.getEjemplaresTotal()).isZero();
-      verify(auditoriaService).registrar(eq("CREAR_EDICION"), eq("Ediciones"), eq(20L), any(), any());
+      verify(auditoriaService).registrar(eq("CREAR_EDICION"), eq("Ediciones"), eq(20L), any(), any(), any());
     }
 
     @Test
@@ -116,7 +122,8 @@ class EdicionEjemplarServiciosTest {
       Edicion e = edicion(1L, libro(1L, "X"));
       when(edicionRepository.findById(1L)).thenReturn(Optional.of(e));
       when(ejemplarRepository.findByEdicion_IdEdicion(1L))
-          .thenReturn(List.of(ejemplar(1L, e, biblioteca(1L, "B", TipoBiblioteca.FACULTATIVA), EstadoEjemplar.DISPONIBLE)));
+          .thenReturn(
+              List.of(ejemplar(1L, e, biblioteca(1L, "B", TipoBiblioteca.FACULTATIVA), EstadoEjemplar.DISPONIBLE)));
 
       assertThatThrownBy(() -> service.delete(1L))
           .isInstanceOf(BusinessException.class)
@@ -147,16 +154,26 @@ class EdicionEjemplarServiciosTest {
   @DisplayName("EjemplarServiceImpl")
   class Ejemplares {
 
-    @Mock EjemplarRepository ejemplarRepository;
-    @Mock EdicionRepository edicionRepository;
-    @Mock LibroRepository libroRepository;
-    @Mock BibliotecaRepository bibliotecaRepository;
-    @Mock HistorialEstadoEjemplarRepository historialRepository;
-    @Mock PrestamoRepository prestamoRepository;
-    @Mock ReservaRepository reservaRepository;
-    @Mock SecurityService securityService;
-    @Mock AuditoriaService auditoriaService;
-    @InjectMocks EjemplarServiceImpl service;
+    @Mock
+    EjemplarRepository ejemplarRepository;
+    @Mock
+    EdicionRepository edicionRepository;
+    @Mock
+    LibroRepository libroRepository;
+    @Mock
+    BibliotecaRepository bibliotecaRepository;
+    @Mock
+    HistorialEstadoEjemplarRepository historialRepository;
+    @Mock
+    PrestamoRepository prestamoRepository;
+    @Mock
+    ReservaRepository reservaRepository;
+    @Mock
+    SecurityService securityService;
+    @Mock
+    AuditoriaService auditoriaService;
+    @InjectMocks
+    EjemplarServiceImpl service;
 
     private final Biblioteca bib = biblioteca(1L, "Biblioteca Central", TipoBiblioteca.FACULTATIVA);
     private final Edicion ed = edicion(10L, libro(1L, "Libro"));
@@ -194,7 +211,7 @@ class EdicionEjemplarServiciosTest {
       assertThat(r.getEstadoEjemplar()).isEqualTo(EstadoEjemplar.DISPONIBLE);
       assertThat(r.getFechaAdquisicion()).isEqualTo(LocalDate.now());
       assertThat(r.getCodigoEjemplar()).isEqualTo("EJ-033");
-      verify(auditoriaService).registrar(eq("CREATE_EJEMPLAR"), eq("Ejemplares"), eq(33L), any(), any());
+      verify(auditoriaService).registrar(eq("CREATE_EJEMPLAR"), eq("Ejemplares"), eq(33L), any(), any(), any());
     }
 
     @Test

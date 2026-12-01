@@ -185,7 +185,7 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
     saved = certificadoRepository.save(saved);
 
     auditoriaService.registrar("GENERAR_CERTIFICADO", "certificados_sin_deuda",
-        saved.getIdCertificado(), null, "Certificado generado");
+        saved.getIdCertificado(), null, "Certificado generado", request.getBibliotecaId());
     // 11. Retornar respuesta
     return mapToResponse(saved);
 
@@ -439,7 +439,7 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
         "certificados_sin_deuda",
         actualizado.getIdCertificado(),
         "Estado: " + EstadoCertificado.VENCIDO,
-        "Estado: " + EstadoCertificado.ANULADO);
+        "Estado: " + EstadoCertificado.ANULADO, certificado.getBiblioteca().getIdBiblioteca());
     return mapToResponse(certificadoRepository.save(certificado));
   }
 

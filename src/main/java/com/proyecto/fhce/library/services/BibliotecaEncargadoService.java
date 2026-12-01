@@ -96,7 +96,8 @@ public class BibliotecaEncargadoService {
             bibliotecaId,
             usuario.getUsername(),
             usuario.getId_usuario(),
-            guardado.getRolEncargado()));
+            guardado.getRolEncargado()),
+        bibliotecaId);
 
     return mapToResponse(guardado);
   }
@@ -162,7 +163,8 @@ public class BibliotecaEncargadoService {
             bibliotecaId,
             usuario.getUsername(),
             usuarioId,
-            encargado.getRolEncargado()));
+            encargado.getRolEncargado()),
+        bibliotecaId);
   }
 
   @Transactional(readOnly = true)

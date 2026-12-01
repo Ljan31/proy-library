@@ -137,7 +137,7 @@ public class FormatoCertificadoService {
         "Formatos_certificado",
         guardado.getIdFormato(),
         valoresAnteriores,
-        mapToResponse(guardado));
+        mapToResponse(guardado), bibliotecaId);
     return mapToResponse(guardado);
   }
 
@@ -243,7 +243,7 @@ public class FormatoCertificadoService {
         "Formatos_certificado",
         guardado.getIdFormato(),
         valoresAnteriores.getFirmaUrl() + " - " + valoresAnteriores.getSelloUrl(),
-        valoresNuevos.getFirmaUrl() + " - " + valoresNuevos.getSelloUrl());
+        valoresNuevos.getFirmaUrl() + " - " + valoresNuevos.getSelloUrl(), bibliotecaId);
     return valoresNuevos;
   }
 
@@ -310,7 +310,7 @@ public class FormatoCertificadoService {
         "Formatos_certificado",
         guardado.getIdFormato(),
         responsable.getCargoResponsable() + " - " + responsable.getNombreResponsable(),
-        formato.getCargoResponsable() + " - " + formato.getNombreResponsable());
+        formato.getCargoResponsable() + " - " + formato.getNombreResponsable(), bibliotecaId);
     return mapToResponse(guardado);
   }
 

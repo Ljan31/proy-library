@@ -1,0 +1,13 @@
+package com.proyecto.fhce.library.dto.response;
+
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+
+public record PageResponseA<T>(List<T> content, int page, int size,
+    long totalElements, int totalPages) {
+  public static <T> PageResponseA<T> from(Page<T> p) {
+    return new PageResponseA<>(p.getContent(), p.getNumber(), p.getSize(),
+        p.getTotalElements(), p.getTotalPages());
+  }
+}

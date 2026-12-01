@@ -23,6 +23,8 @@ public interface BibliotecaEncargadoRepository extends JpaRepository<BibliotecaE
     Optional<BibliotecaEncargado> findByBiblioteca_IdBibliotecaAndUsuario_IdUsuarioAndActivoTrue(
             Long bibliotecaId, Long usuarioId);
 
+    Optional<BibliotecaEncargado> findByUsuario_UsernameAndActivoTrue(String username);
+
     boolean existsByBiblioteca_IdBibliotecaAndUsuario_IdUsuarioAndActivoTrue(
             Long bibliotecaId, Long usuarioId);
 

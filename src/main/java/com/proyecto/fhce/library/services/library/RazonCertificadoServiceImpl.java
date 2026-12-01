@@ -47,7 +47,7 @@ public class RazonCertificadoServiceImpl implements RazonCertificadoService {
         "RazonCertificado",
         saved.getIdRazon(),
         null,
-        mapToAuditoria(saved));
+        mapToAuditoria(saved), dto.getBibliotecaId());
 
     return RazonCertificadoMapper.toDTO(saved);
   }
@@ -98,7 +98,7 @@ public class RazonCertificadoServiceImpl implements RazonCertificadoService {
         "RazonCertificado",
         updated.getIdRazon(),
         anterior,
-        mapToAuditoria(updated));
+        mapToAuditoria(updated), dto.getBibliotecaId());
 
     return RazonCertificadoMapper.toDTO(updated);
   }
@@ -110,13 +110,14 @@ public class RazonCertificadoServiceImpl implements RazonCertificadoService {
     Map<String, Object> anterior = mapToAuditoria(entity);
 
     razonRepository.delete(entity);
-
+    Long idBib = entity.getBiblioteca().getIdBiblioteca();
     auditoriaService.registrar(
         "ELIMINAR_RAZON_CERTIFICADO",
         "RazonCertificado",
         id,
         anterior,
-        null);
+        null,
+        idBib);
   }
 
   private Map<String, Object> mapToAuditoria(RazonCertificado razon) {

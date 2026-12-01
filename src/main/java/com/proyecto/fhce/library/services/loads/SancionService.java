@@ -244,7 +244,8 @@ public class SancionService {
             guardada.getUsuario().getId_usuario() + " - " + guardada.getUsuario().getUsername(),
             guardada.getBiblioteca().getIdBiblioteca() + " - " + guardada.getBiblioteca().getNombre(),
             guardada.getMotivo(),
-            guardada.getMontoMulta()));
+            guardada.getMontoMulta()),
+        sancion.getBiblioteca().getIdBiblioteca());
 
     log.info("Sanción manual creada [id={}] por bibliotecario [id={}]",
         guardada.getIdSancion(), bibliotecarioId);
@@ -337,7 +338,8 @@ public class SancionService {
         actualizada.getIdSancion(),
         "Reposición pendiente",
         "Reposición física registrada. Ejemplar habilitado: "
-            + sancion.getPrestamo().getEjemplar().getIdEjemplar());
+            + sancion.getPrestamo().getEjemplar().getIdEjemplar(),
+        sancion.getBiblioteca().getIdBiblioteca());
     return mapper.toResponseDTO(actualizada);
   }
 
@@ -567,7 +569,8 @@ public class SancionService {
             "Estado: %s, monto: %s, método de pago: %s",
             actualizada.getEstado(),
             actualizada.getMontoMulta(),
-            request.metodoPago()));
+            request.metodoPago()),
+        sancion.getBiblioteca().getIdBiblioteca());
     return mapper.toResponseDTO(actualizada);
   }
 
@@ -597,7 +600,8 @@ public class SancionService {
             "Estado: %s, monto: %s, motivo: %s",
             actualizada.getEstado(),
             actualizada.getMontoMulta(),
-            request.observaciones()));
+            request.observaciones()),
+        actualizada.getBiblioteca().getIdBiblioteca());
 
     log.info("Sanción [id={}] condonada. Motivo: {}",
         idSancion, request.observaciones());

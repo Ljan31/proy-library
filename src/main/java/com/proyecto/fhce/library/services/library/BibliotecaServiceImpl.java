@@ -128,7 +128,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
     Biblioteca saved = bibliotecaRepository.save(biblioteca);
 
     auditoriaService.registrar("CREAR_BIBLIOTECA", "Bibliotecas",
-        saved.getId_biblioteca(), null, saved.getNombre());
+        saved.getId_biblioteca(), null, saved.getNombre(), saved.getId_biblioteca());
 
     return mapToResponse(saved);
   }
@@ -193,7 +193,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
     Biblioteca updated = bibliotecaRepository.save(biblioteca);
     BibliotecaResponse valoresNuevos = mapToResponse(biblioteca);
     auditoriaService.registrar("ACTUALIZAR_BIBLIOTECA", "Bibliotecas",
-        updated.getId_biblioteca(), valoresAnteriores, valoresNuevos);
+        updated.getId_biblioteca(), valoresAnteriores, valoresNuevos, updated.getId_biblioteca());
 
     return valoresNuevos;
   }
@@ -278,7 +278,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
       storageService.eliminar(logoUrl, TipoArchivo.LOGOS);
     }
     auditoriaService.registrar("ELIMINAR_BIBLIOTECA", "Bibliotecas",
-        biblioteca.getId_biblioteca(), biblioteca.getNombre(), null);
+        biblioteca.getId_biblioteca(), biblioteca.getNombre(), null, biblioteca.getId_biblioteca());
   }
 
   @Transactional
@@ -316,7 +316,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
     bibliotecaRepository.save(biblioteca);
 
     auditoriaService.registrar("CAMBIAR_ESTADO_BIBLIOTECA", "Bibliotecas",
-        biblioteca.getId_biblioteca(), estadoAnterior, nuevoEstado);
+        biblioteca.getId_biblioteca(), estadoAnterior, nuevoEstado, biblioteca.getId_biblioteca());
   }
 
   @Transactional
@@ -415,7 +415,8 @@ public class BibliotecaServiceImpl implements BibliotecaService {
       biblioteca.getEncargados().add(be);
       auditoriaService.registrar("ASIGNAR_ENCARGADO_BIBLIOTECA", "Biblioteca_encargados",
           biblioteca.getId_biblioteca(), null, "Encargado: " +
-              be.getUsuario().getUsername());
+              be.getUsuario().getUsername(),
+          biblioteca.getId_biblioteca());
     }
     bibliotecaRepository.save(biblioteca);
   }
@@ -467,7 +468,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
         "Biblioteca_encargados",
         bibliotecaId,
         respaldoAnterior,
-        imagenUrl);
+        imagenUrl, biblioteca.getId_biblioteca());
     return imagenUrl;
   }
 

@@ -291,7 +291,7 @@ class SancionServiceTest {
     assertThat(s.getBibliotecario()).isSameAs(bibliotecario);
     assertThat(s.getPrestamo()).isNull();
     assertThat(s.getObservaciones()).isEqualTo("Páginas rotas");
-    verify(auditoriaService).registrar(eq("REGISTRAR_SANCION_MANUAL"), eq("sanciones"), any(), any(), any());
+    verify(auditoriaService).registrar(eq("REGISTRAR_SANCION_MANUAL"), eq("sanciones"), any(), any(), any(), any());
   }
 
   @Test
@@ -431,7 +431,7 @@ class SancionServiceTest {
     assertThat(s.getFechaPago()).isNotNull();
     assertThat(s.getMetodoPago()).isEqualTo("EFECTIVO");
     assertThat(s.getObservaciones()).isEqualTo("Pagó en ventanilla");
-    verify(auditoriaService).registrar(eq("REGISTRAR_PAGO_SANCION"), eq("sanciones"), any(), any(), any());
+    verify(auditoriaService).registrar(eq("REGISTRAR_PAGO_SANCION"), eq("sanciones"), any(), any(), any(), any());
   }
 
   @Test
@@ -491,7 +491,7 @@ class SancionServiceTest {
     assertThat(s.getEstado()).isEqualTo(EstadoSancion.CONDONADA);
     assertThat(s.getFechaCondonacion()).isNotNull();
     assertThat(s.getObservaciones()).isEqualTo("Caso de fuerza mayor");
-    verify(auditoriaService).registrar(eq("CONDONAR_SANCION"), eq("sanciones"), any(), any(), any());
+    verify(auditoriaService).registrar(eq("CONDONAR_SANCION"), eq("sanciones"), any(), any(), any(), any());
   }
 
   @Test

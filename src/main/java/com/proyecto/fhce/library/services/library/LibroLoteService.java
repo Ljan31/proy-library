@@ -75,7 +75,7 @@ public class LibroLoteService {
   public LibroLoteResponse crearEnLote(
       LibroLoteRequest request,
       Map<String, MultipartFile> archivos) {
-
+    Long bibliotecaIdAuditoria = null;
     // ── 1. Crear el libro ─────────────────────────────────────────────────
     Libro libro = new Libro();
     libro.setTitulo(request.getTitulo());
@@ -202,7 +202,9 @@ public class LibroLoteService {
                 .findById(ejItem.getBibliotecaId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                     "Biblioteca no encontrada con id: " + ejItem.getBibliotecaId()));
-
+            if (bibliotecaIdAuditoria == null) {
+              bibliotecaIdAuditoria = biblioteca.getIdBiblioteca();
+            }
             Ejemplar ejemplar = new Ejemplar();
             ejemplar.setEdicion(edicion);
             ejemplar.setBiblioteca(biblioteca);
@@ -262,7 +264,8 @@ public class LibroLoteService {
         "Libros",
         libro.getIdLibro(),
         null,
-        valoresNuevos);
+        valoresNuevos,
+        bibliotecaIdAuditoria);
     // ── 3. Construir respuesta ────────────────────────────────────────────
     return buildResponse(libro, edicionResults, totalEjemplares);
   }

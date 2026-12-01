@@ -2,8 +2,12 @@ package com.proyecto.fhce.library.entities;
 
 import java.time.LocalDateTime;
 
+import com.proyecto.fhce.library.enums.ActorTipo;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -31,6 +35,17 @@ public class Auditoria {
   private String tablaAfectada;
 
   private Long id_registro;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "biblioteca_id")
+  private Biblioteca biblioteca; // null = evento global, solo ADMIN
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "actor_tipo", nullable = false, length = 20)
+  private ActorTipo actorTipo;
+
+  @Column(name = "actor_referencia", length = 100)
+  private String actorReferencia;
 
   @Column(name = "valores_anteriores", columnDefinition = "TEXT")
   private String valoresAnteriores;
@@ -119,6 +134,30 @@ public class Auditoria {
 
   public void setIpAddress(String ipAddress) {
     this.ipAddress = ipAddress;
+  }
+
+  public Biblioteca getBiblioteca() {
+    return biblioteca;
+  }
+
+  public void setBiblioteca(Biblioteca biblioteca) {
+    this.biblioteca = biblioteca;
+  }
+
+  public ActorTipo getActorTipo() {
+    return actorTipo;
+  }
+
+  public void setActorTipo(ActorTipo actorTipo) {
+    this.actorTipo = actorTipo;
+  }
+
+  public String getActorReferencia() {
+    return actorReferencia;
+  }
+
+  public void setActorReferencia(String actorReferencia) {
+    this.actorReferencia = actorReferencia;
   }
 
 }

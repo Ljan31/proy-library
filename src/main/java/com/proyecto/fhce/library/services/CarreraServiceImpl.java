@@ -48,7 +48,7 @@ public class CarreraServiceImpl implements CarreraService {
     Carrera saved = carreraRepository.save(carrera);
 
     auditoriaService.registrar("CREAR_CARRERA", "Carreras",
-        saved.getId_carrera(), null, saved.getNombre_carrera());
+        saved.getId_carrera(), null, saved.getNombre_carrera(), null);
 
     return mapToResponse(saved);
   }
@@ -73,7 +73,7 @@ public class CarreraServiceImpl implements CarreraService {
     Carrera updated = carreraRepository.save(carrera);
 
     auditoriaService.registrar("ACTUALIZAR_CARRERA", "Carreras",
-        updated.getId_carrera(), nombreAnterior, updated.getNombre_carrera());
+        updated.getId_carrera(), nombreAnterior, updated.getNombre_carrera(), null);
 
     return mapToResponse(updated);
   }
@@ -101,7 +101,7 @@ public class CarreraServiceImpl implements CarreraService {
     carreraRepository.delete(carrera);
 
     auditoriaService.registrar("ELIMINAR_CARRERA", "Carreras",
-        carrera.getId_carrera(), carrera.getNombre_carrera(), null);
+        carrera.getId_carrera(), carrera.getNombre_carrera(), null, null);
   }
 
   @Transactional(readOnly = true)

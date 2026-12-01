@@ -115,7 +115,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         saved.getId_usuario(),
         null,
-        response);
+        response, null);
 
     return mapToResponse(saved);
   }
@@ -191,7 +191,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         saved.getId_usuario(),
         null,
-        response);
+        response, null);
     return mapToResponse(saved);
   }
 
@@ -241,7 +241,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         updated.getId_usuario(),
         valoresAnteriores,
-        valoresNuevos);
+        valoresNuevos, null);
 
     return mapToResponse(updated);
   }
@@ -266,7 +266,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         usuario.getId_usuario(),
         null,
-        "El usuario cambió su contraseña");
+        "El usuario cambió su contraseña", null);
   }
 
   @Override
@@ -304,7 +304,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         usuario.getId_usuario(),
         null,
-        "Un administrador restableció la contraseña del usuario");
+        "Un administrador restableció la contraseña del usuario", null);
     return new AdminResetPasswordResponse(temporaryPassword);
   }
 
@@ -321,7 +321,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         actualizado.getId_usuario(),
         estadoAnterior ? "enabled=true" : "enabled=false",
-        actualizado.isEnabled() ? "enabled=true" : "enabled=false");
+        actualizado.isEnabled() ? "enabled=true" : "enabled=false", null);
   }
 
   public void delete(Long id) {
@@ -345,7 +345,7 @@ public class UserServiceImpl implements UserService {
         "usuarios",
         id,
         valoresAnteriores,
-        null);
+        null, null);
   }
 
   @Transactional(readOnly = true)

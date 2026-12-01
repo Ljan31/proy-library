@@ -214,7 +214,7 @@ class PrestamoServiceImplTest {
     assertThat(p.getTipoPrestamo()).isEqualTo(TipoPrestamo.DOMICILIO);
     assertThat(ejemplar.getEstadoEjemplar()).isEqualTo(EstadoEjemplar.PRESTADO);
     assertThat(r.getEstadoPrestamo()).isEqualTo(EstadoPrestamo.ACTIVO);
-    verify(auditoriaService).registrar(eq("CREAR_PRESTAMO"), eq("Prestamos"), any(), any(), any());
+    verify(auditoriaService).registrar(eq("CREAR_PRESTAMO"), eq("Prestamos"), any(), any(), any(), any());
   }
 
   @Test
@@ -425,7 +425,7 @@ class PrestamoServiceImplTest {
     verify(ejemplarRepository).save(ejemplar);
     verify(historialRepository).save(any(HistorialEstadoEjemplar.class));
     verify(asignacionReservaService).detectarYAsignarDisponibles();
-    verify(auditoriaService).registrar(eq("DEVOLUCION_PRESTAMO"), eq("Prestamos"), any(), any(), any());
+    verify(auditoriaService).registrar(eq("DEVOLUCION_PRESTAMO"), eq("Prestamos"), any(), any(), any(), any());
   }
 
   @Test
@@ -550,7 +550,7 @@ class PrestamoServiceImplTest {
     assertThat(r.getEstadoPrestamo()).isEqualTo(EstadoPrestamo.RENOVADO);
     assertThat(p.getRenovaciones()).isEqualTo(1);
     assertThat(p.getFechaDevolucionEstimada()).isEqualTo(estimada.plusDays(7));
-    verify(auditoriaService).registrar(eq("RENOVAR_PRESTAMO"), eq("Prestamos"), any(), any(), any());
+    verify(auditoriaService).registrar(eq("RENOVAR_PRESTAMO"), eq("Prestamos"), any(), any(), any(), any());
   }
 
   @Test
