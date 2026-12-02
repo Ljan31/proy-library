@@ -81,13 +81,23 @@ public class EdicionServiceImpl implements EdicionService {
     }
     Edicion guardada = edicionRepository.save(edicion);
     EdicionResponse valoresNuevos = mapToResponse(guardada);
+    Long bibliotecaId = null;
 
+    if (libro.getEdiciones() != null && !libro.getEdiciones().isEmpty()
+        && libro.getEdiciones().get(0).getEjemplares() != null
+        && !libro.getEdiciones().get(0).getEjemplares().isEmpty()
+        && libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca() != null) {
+
+      bibliotecaId = libro.getEdiciones().get(0)
+          .getEjemplares().get(0)
+          .getBiblioteca().getIdBiblioteca();
+    }
     auditoriaService.registrar(
         "CREAR_EDICION",
         "Ediciones",
         guardada.getIdEdicion(),
         null,
-        valoresNuevos, libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
+        valoresNuevos, bibliotecaId);
 
     return valoresNuevos;
   }

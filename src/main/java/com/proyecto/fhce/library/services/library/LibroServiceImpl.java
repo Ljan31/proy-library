@@ -81,14 +81,24 @@ public class LibroServiceImpl implements LibroService {
     asignarAutores(libro, request.getAutorIds(), request.getAutores());
 
     Libro guardado = libroRepository.save(libro);
+    Long bibliotecaId = null;
 
+    if (guardado.getEdiciones() != null && !guardado.getEdiciones().isEmpty()
+        && guardado.getEdiciones().get(0).getEjemplares() != null
+        && !guardado.getEdiciones().get(0).getEjemplares().isEmpty()
+        && guardado.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca() != null) {
+
+      bibliotecaId = guardado.getEdiciones().get(0)
+          .getEjemplares().get(0)
+          .getBiblioteca().getIdBiblioteca();
+    }
     auditoriaService.registrar(
         "CREAR_LIBRO",
         "Libros",
         guardado.getIdLibro(),
         null,
         mapToAuditoria(guardado),
-        libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
+        bibliotecaId);
 
     return mapToResponse(guardado);
   }
@@ -110,14 +120,24 @@ public class LibroServiceImpl implements LibroService {
         request.getAutores());
 
     Libro actualizado = libroRepository.save(libro);
+    Long bibliotecaId = null;
 
+    if (actualizado.getEdiciones() != null && !actualizado.getEdiciones().isEmpty()
+        && actualizado.getEdiciones().get(0).getEjemplares() != null
+        && !actualizado.getEdiciones().get(0).getEjemplares().isEmpty()
+        && actualizado.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca() != null) {
+
+      bibliotecaId = actualizado.getEdiciones().get(0)
+          .getEjemplares().get(0)
+          .getBiblioteca().getIdBiblioteca();
+    }
     auditoriaService.registrar(
         "ACTUALIZAR_LIBRO",
         "Libros",
         actualizado.getIdLibro(),
         anterior,
         mapToAuditoria(actualizado),
-        libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca());
+        bibliotecaId);
 
     return mapToResponse(actualizado);
   }
@@ -267,8 +287,17 @@ public class LibroServiceImpl implements LibroService {
     }
 
     Map<String, Object> anterior = mapToAuditoria(libro);
-    // Long idbib =
-    // libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca().getIdBiblioteca();
+    Long bibliotecaId = null;
+
+    if (libro.getEdiciones() != null && !libro.getEdiciones().isEmpty()
+        && libro.getEdiciones().get(0).getEjemplares() != null
+        && !libro.getEdiciones().get(0).getEjemplares().isEmpty()
+        && libro.getEdiciones().get(0).getEjemplares().get(0).getBiblioteca() != null) {
+
+      bibliotecaId = libro.getEdiciones().get(0)
+          .getEjemplares().get(0)
+          .getBiblioteca().getIdBiblioteca();
+    }
     libroRepository.delete(libro);
 
     auditoriaService.registrar(
@@ -277,7 +306,7 @@ public class LibroServiceImpl implements LibroService {
         id,
         anterior,
         null,
-        null);
+        bibliotecaId);
 
   }
 

@@ -523,6 +523,14 @@ class CatalogoIntegrationTest extends IntegrationTestBase {
 
     mockMvc.perform(get("/api/ejemplares/" + ej).header("Authorization", estudiante))
         .andExpect(jsonPath("$.data.biblioteca.nombre").value("Biblioteca de Carrera"));
+    // MvcResult result = mockMvc.perform(
+    // put("/api/ejemplares/" + ej + "/transferir/" + idDestino)
+    // .param("motivo", "traslado")
+    // .header("Authorization", admin))
+    // .andReturn();
+
+    // System.out.println("STATUS: " + result.getResponse().getStatus());
+    // System.out.println("ERROR: " + result.getResponse().getContentAsString());
   }
 
   @Test

@@ -21,7 +21,6 @@ import org.springframework.stereotype.Component;
 
 import com.proyecto.fhce.library.core.BackupException;
 import com.proyecto.fhce.library.core.FileArchiver;
-import com.proyecto.fhce.library.config.StorageProperties;
 
 /**
  * Determina qué carpetas se respaldan a partir de la configuración REAL de la

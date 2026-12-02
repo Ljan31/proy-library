@@ -6,6 +6,7 @@ import static com.proyecto.fhce.library.support.TestData.usuario;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -375,7 +376,12 @@ class UserServiceImplTest {
     service.toggleEnabled(3L);
 
     assertThat(u.isEnabled()).isFalse();
-    verify(auditoriaService).registrar("DESACTIVAR_USUARIO", "usuarios", 3L, "enabled=true", "enabled=false", any());
+    verify(auditoriaService).registrar(eq("DESACTIVAR_USUARIO"),
+        eq("usuarios"),
+        eq(3L),
+        eq("enabled=true"),
+        eq("enabled=false"),
+        isNull());
   }
 
   @Test
@@ -389,7 +395,11 @@ class UserServiceImplTest {
     service.toggleEnabled(3L);
 
     assertThat(u.isEnabled()).isTrue();
-    verify(auditoriaService).registrar("ACTIVAR_USUARIO", "usuarios", 3L, "enabled=false", "enabled=true", any());
+    verify(auditoriaService).registrar(eq("ACTIVAR_USUARIO"),
+        eq("usuarios"),
+        eq(3L),
+        eq("enabled=false"),
+        eq("enabled=true"), isNull());
   }
 
   // ---------- delete ----------
