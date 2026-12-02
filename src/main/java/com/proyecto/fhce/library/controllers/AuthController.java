@@ -1,10 +1,8 @@
 package com.proyecto.fhce.library.controllers;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -46,14 +44,16 @@ import jakarta.validation.Valid;
 // @CrossOrigin(origins = "*")
 @Tag(name = "Autenticación", description = "Endpoints para autenticación y registro de usuarios")
 public class AuthController {
-  @Autowired
-  private AuthenticationManager authenticationManager;
+  private final AuthenticationManager authenticationManager;
+  private final UserService usuarioService;
+  private final JwtTokenProvider tokenProvider;
 
-  @Autowired
-  private UserService usuarioService;
-
-  @Autowired
-  private JwtTokenProvider tokenProvider;
+  public AuthController(AuthenticationManager authenticationManager, UserService usuarioService,
+      JwtTokenProvider tokenProvider) {
+    this.authenticationManager = authenticationManager;
+    this.usuarioService = usuarioService;
+    this.tokenProvider = tokenProvider;
+  }
 
   @Operation(summary = "Iniciar sesión", description = "Autentica un usuario y retorna un token JWT", responses = {
       @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Login exitoso", content = @Content(mediaType = "application/json", schema = @Schema(implementation = LoginResponse.class))),

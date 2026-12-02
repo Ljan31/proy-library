@@ -2,7 +2,6 @@ package com.proyecto.fhce.library.services.reporte;
 
 import java.time.Clock;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
@@ -274,7 +273,7 @@ public class ReportePrestamoService {
     dto.setCodigoEjemplar(p.getEjemplar().getCodigoEjemplar());
     dto.setTituloLibro(p.getEjemplar().getEdicion().getLibro().getTitulo());
     dto.setEditorial(p.getEjemplar().getEdicion().getEditorial());
-    // TODO isbn: el frontend lo declara pero Edicion no expone el campo.
+    // all isbn: el frontend lo declara pero Edicion no expone el campo.
     // Ver nota de entrega (opción A: agregar isbn a Edicion + PrestamoActivoDTO;
     // opción B: quitarlo de reporte.service.ts).
 

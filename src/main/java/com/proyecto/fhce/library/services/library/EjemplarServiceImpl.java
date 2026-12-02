@@ -36,7 +36,6 @@ import com.proyecto.fhce.library.repositories.BibliotecaRepository;
 import com.proyecto.fhce.library.repositories.EdicionRepository;
 import com.proyecto.fhce.library.repositories.EjemplarRepository;
 import com.proyecto.fhce.library.repositories.HistorialEstadoEjemplarRepository;
-import com.proyecto.fhce.library.repositories.LibroRepository;
 import com.proyecto.fhce.library.repositories.PrestamoRepository;
 import com.proyecto.fhce.library.repositories.ReservaRepository;
 import com.proyecto.fhce.library.security.SecurityService;
@@ -47,7 +46,6 @@ import com.proyecto.fhce.library.services.AuditoriaService;
 public class EjemplarServiceImpl implements EjemplarService {
   private final EjemplarRepository ejemplarRepository;
   private final EdicionRepository edicionRepository;
-  private final LibroRepository libroRepository;
   private final BibliotecaRepository bibliotecaRepository;
   private final HistorialEstadoEjemplarRepository historialRepository;
   private final PrestamoRepository prestamoRepository;
@@ -56,12 +54,11 @@ public class EjemplarServiceImpl implements EjemplarService {
   private final AuditoriaService auditoriaService;
 
   public EjemplarServiceImpl(EjemplarRepository ejemplarRepository, EdicionRepository edicionRepository,
-      LibroRepository libroRepository, BibliotecaRepository bibliotecaRepository,
+      BibliotecaRepository bibliotecaRepository,
       HistorialEstadoEjemplarRepository historialRepository, PrestamoRepository prestamoRepository,
       ReservaRepository reservaRepository, SecurityService securityService, AuditoriaService auditoriaService) {
     this.ejemplarRepository = ejemplarRepository;
     this.edicionRepository = edicionRepository;
-    this.libroRepository = libroRepository;
     this.bibliotecaRepository = bibliotecaRepository;
     this.historialRepository = historialRepository;
     this.prestamoRepository = prestamoRepository;
@@ -292,7 +289,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     Biblioteca nuevaBiblioteca = bibliotecaRepository.findById(nuevaBibliotecaId)
         .orElseThrow(() -> new ResourceNotFoundException("Biblioteca no encontrada"));
 
-    Biblioteca bibliotecaAnterior = ejemplar.getBiblioteca();
+    // Biblioteca bibliotecaAnterior = ejemplar.getBiblioteca();
     ejemplar.setBiblioteca(nuevaBiblioteca);
 
     ejemplarRepository.save(ejemplar);

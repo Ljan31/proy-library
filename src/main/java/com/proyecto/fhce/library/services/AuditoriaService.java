@@ -19,7 +19,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.proyecto.fhce.library.dto.AuditoriaFiltro;
 import com.proyecto.fhce.library.dto.response.AuditoriaResponse;
-import com.proyecto.fhce.library.dto.response.PageResponse;
 import com.proyecto.fhce.library.dto.response.PageResponseA;
 import com.proyecto.fhce.library.dto.response.users.UsuarioSimpleResponse;
 import com.proyecto.fhce.library.entities.Auditoria;

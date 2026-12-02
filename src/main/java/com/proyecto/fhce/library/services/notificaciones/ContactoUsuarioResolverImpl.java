@@ -7,9 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.proyecto.fhce.library.entities.Notificacion;
 import com.proyecto.fhce.library.entities.Persona;
-import com.proyecto.fhce.library.entities.SolicitudCertificado;
 import com.proyecto.fhce.library.entities.Usuario;
-import com.proyecto.fhce.library.exception.DestinatarioInvalidoException;
 import com.proyecto.fhce.library.repositories.SolicitudCertificadoRepository;
 import com.proyecto.fhce.library.repositories.UserRepository;
 

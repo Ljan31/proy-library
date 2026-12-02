@@ -36,7 +36,6 @@ import com.proyecto.fhce.library.dto.backup.BackupHealthResponse;
 import com.proyecto.fhce.library.dto.backup.BackupResponse;
 import com.proyecto.fhce.library.dto.backup.OperationResponse;
 import com.proyecto.fhce.library.entities.Backup;
-import com.proyecto.fhce.library.entities.BackupOperation;
 import com.proyecto.fhce.library.entities.BackupStatus;
 import com.proyecto.fhce.library.entities.OperationType;
 import com.proyecto.fhce.library.repositories.BackupOperationRepository;

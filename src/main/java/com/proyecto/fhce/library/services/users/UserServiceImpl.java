@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.proyecto.fhce.library.dto.request.users.ChangePasswordRequest;
 import com.proyecto.fhce.library.dto.request.users.RegisterRequest;
 import com.proyecto.fhce.library.dto.request.users.RegisterRequestEst;
-import com.proyecto.fhce.library.dto.request.users.UsuarioCarreraRequest;
 import com.proyecto.fhce.library.dto.request.users.UsuarioCarreraRequestEst;
 import com.proyecto.fhce.library.dto.request.users.UsuarioUpdateRequest;
 import com.proyecto.fhce.library.dto.response.CarreraSimpleResponse;

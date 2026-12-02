@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.proyecto.fhce.library.dto.AuditoriaFiltro;
 import com.proyecto.fhce.library.dto.response.ApiResponse;
 import com.proyecto.fhce.library.dto.response.AuditoriaResponse;
-import com.proyecto.fhce.library.dto.response.PageResponse;
 import com.proyecto.fhce.library.dto.response.PageResponseA;
 import com.proyecto.fhce.library.enums.ActorTipo;
 import com.proyecto.fhce.library.services.AuditoriaService;

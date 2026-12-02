@@ -3,7 +3,6 @@ package com.proyecto.fhce.library.controllers;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -37,8 +36,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/bibliotecas")
 @Tag(name = "Bibliotecas", description = "Gestión de bibliotecas")
 public class BibliotecaController {
-  @Autowired
-  private BibliotecaService bibliotecaService;
+  private final BibliotecaService bibliotecaService;
+
+  BibliotecaController(BibliotecaService bibliotecaService) {
+    this.bibliotecaService = bibliotecaService;
+  }
 
   @Operation(summary = "Listar todas las bibliotecas", description = "Obtiene el listado completo de bibliotecas")
   @GetMapping

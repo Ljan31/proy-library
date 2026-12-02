@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,14 +22,16 @@ import com.proyecto.fhce.library.repositories.UserRepository;
 @Service
 public class RoleServiceImpl implements RoleService {
 
-  @Autowired
-  private RoleRepository roleRepository;
+  private final RoleRepository roleRepository;
+  private final PermisoRepository permisoRepository;
+  private final UserRepository usuarioRepository;
 
-  @Autowired
-  private PermisoRepository permisoRepository;
-
-  @Autowired
-  private UserRepository usuarioRepository;
+  public RoleServiceImpl(RoleRepository roleRepository, PermisoRepository permisoRepository,
+      UserRepository usuarioRepository) {
+    this.roleRepository = roleRepository;
+    this.permisoRepository = permisoRepository;
+    this.usuarioRepository = usuarioRepository;
+  }
 
   @Transactional(readOnly = true)
   public List<RoleResponse> findAll() {

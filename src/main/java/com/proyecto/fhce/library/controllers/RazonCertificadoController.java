@@ -2,7 +2,6 @@ package com.proyecto.fhce.library.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,8 +28,11 @@ import jakarta.validation.Valid;
 @Tag(name = "Razones de Certificado", description = "Gestión de razones de certificados por biblioteca")
 public class RazonCertificadoController {
 
-  @Autowired
-  private RazonCertificadoService razonService;
+  private final RazonCertificadoService razonService;
+
+  RazonCertificadoController(RazonCertificadoService razonService) {
+    this.razonService = razonService;
+  }
 
   // =========================
   // LISTAR TODAS

@@ -2,7 +2,6 @@ package com.proyecto.fhce.library.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,8 +28,11 @@ import jakarta.validation.Valid;
 @Tag(name = "Encargados de Biblioteca", description = "Gestión de encargados por biblioteca")
 public class BibliotecaEncargadoController {
 
-  @Autowired
-  private BibliotecaEncargadoService encargadoService;
+  private final BibliotecaEncargadoService encargadoService;
+
+  BibliotecaEncargadoController(BibliotecaEncargadoService encargadoService) {
+    this.encargadoService = encargadoService;
+  }
 
   @Operation(summary = "Listar encargados activos de una biblioteca")
   @GetMapping

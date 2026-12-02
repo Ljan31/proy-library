@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 
 import com.proyecto.fhce.library.dto.reportes.inventario.EstadoEjemplarBibliotecaDTO;
 import com.proyecto.fhce.library.entities.Ejemplar;
@@ -16,7 +15,6 @@ import com.proyecto.fhce.library.enums.EstadoEjemplar;
 
 import jakarta.persistence.LockModeType;
 
-@Repository
 public interface EjemplarRepository extends JpaRepository<Ejemplar, Long> {
 
   Optional<Ejemplar> findByCodigoEjemplar(String codigoEjemplar);

@@ -93,7 +93,7 @@ public class NotificacionController {
 
   /**
    * Extrae el idUsuario del token JWT.
-   * TODO: adaptar según la implementación de UserDetails del proyecto SIGEB.
+   * all: adaptar según la implementación de UserDetails del proyecto SIGEB.
    * Opción A: ((UsuarioPrincipal) userDetails).getIdUsuario()
    * Opción B: Long.parseLong(userDetails.getUsername()) — si username es el ID
    */

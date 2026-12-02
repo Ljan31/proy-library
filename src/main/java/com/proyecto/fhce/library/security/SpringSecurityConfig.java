@@ -33,23 +33,22 @@ import com.proyecto.fhce.library.security.jwt.JwtAuthenticationFilter;
 
 public class SpringSecurityConfig {
 
-  private final UserDetailsService userDetailsService;
+  // private final UserDetailsService userDetailsService;
   private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
-
-  // @Autowired
-  // private final JwtAuthenticationEntryPoint unauthorizedHandler;
+  private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
   public SpringSecurityConfig(UserDetailsService userDetailsService,
-      JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint) {
-    this.userDetailsService = userDetailsService;
+      JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint, JwtAuthenticationFilter jwtAuthenticationFilter) {
+    // this.userDetailsService = userDetailsService;
     // this.unauthorizedHandler = unauthorizedHandler;
     this.jwtAuthenticationEntryPoint = jwtAuthenticationEntryPoint;
+    this.jwtAuthenticationFilter = jwtAuthenticationFilter;
   }
 
-  @Bean
-  JwtAuthenticationFilter jwtAuthenticationFilter() {
-    return new JwtAuthenticationFilter();
-  }
+  // @Bean
+  // JwtAuthenticationFilter jwtAuthenticationFilter() {
+  // return new JwtAuthenticationFilter();
+  // }
 
   @Bean
   PasswordEncoder passwordEncoder() {
@@ -110,7 +109,7 @@ public class SpringSecurityConfig {
             .requestMatchers("/api/seed/**").permitAll()
             .anyRequest().authenticated());
     // http.authenticationProvider(authenticationProvider());
-    http.addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
+    http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
     http.exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthenticationEntryPoint));
     return http.build();
   }

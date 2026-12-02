@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,35 +46,37 @@ public class DataSeedService {
 
   private final RoleRepository roleRepository;
   private final UserRepository userRepository;
-  private final PersonaRepository personaRepository;
   private final PermisoRepository permisoRepository;
   private final PasswordEncoder passwordEncoder;
 
-  @Autowired
-  private CarreraRepository carreraRepository;
-  @Autowired
-  private BibliotecaRepository bibliotecaRepository;
-  @Autowired
-  private LibroRepository libroRepository;
-  @Autowired
-  private EdicionRepository edicionRepository;
-  @Autowired
-  private EjemplarRepository ejemplarRepository;
-  @Autowired
-  private HistorialEstadoEjemplarRepository historialEstadoEjemplarRepository;
-  @Autowired
-  private CategoriaLibroRepository categoriaLibroRepository;
-  @Autowired
-  private ConfiguracionPrestamoRepository configuracionPrestamoRepository;
+  private final CarreraRepository carreraRepository;
+  private final BibliotecaRepository bibliotecaRepository;
+  private final LibroRepository libroRepository;
+  private final EdicionRepository edicionRepository;
+  private final EjemplarRepository ejemplarRepository;
+  private final HistorialEstadoEjemplarRepository historialEstadoEjemplarRepository;
+  private final CategoriaLibroRepository categoriaLibroRepository;
+  private final ConfiguracionPrestamoRepository configuracionPrestamoRepository;
 
-  public DataSeedService(RoleRepository roleRepository,
-      UserRepository userRepository, PersonaRepository personaRepository, PermisoRepository permisoRepository,
-      PasswordEncoder passwordEncoder) {
+  public DataSeedService(RoleRepository roleRepository, UserRepository userRepository,
+      PersonaRepository personaRepository, PermisoRepository permisoRepository, PasswordEncoder passwordEncoder,
+      CarreraRepository carreraRepository, BibliotecaRepository bibliotecaRepository, LibroRepository libroRepository,
+      EdicionRepository edicionRepository, EjemplarRepository ejemplarRepository,
+      HistorialEstadoEjemplarRepository historialEstadoEjemplarRepository,
+      CategoriaLibroRepository categoriaLibroRepository,
+      ConfiguracionPrestamoRepository configuracionPrestamoRepository) {
     this.roleRepository = roleRepository;
     this.userRepository = userRepository;
-    this.personaRepository = personaRepository;
     this.permisoRepository = permisoRepository;
     this.passwordEncoder = passwordEncoder;
+    this.carreraRepository = carreraRepository;
+    this.bibliotecaRepository = bibliotecaRepository;
+    this.libroRepository = libroRepository;
+    this.edicionRepository = edicionRepository;
+    this.ejemplarRepository = ejemplarRepository;
+    this.historialEstadoEjemplarRepository = historialEstadoEjemplarRepository;
+    this.categoriaLibroRepository = categoriaLibroRepository;
+    this.configuracionPrestamoRepository = configuracionPrestamoRepository;
   }
 
   @Transactional

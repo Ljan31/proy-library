@@ -1,10 +1,8 @@
 package com.proyecto.fhce.library.services;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,10 +38,12 @@ public class UsuarioCarreraService {
 
   public UsuarioCarreraResponse asignarCarrera(UsuarioCarreraRequest request) {
     Usuario usuario = usuarioRepository.findById(request.getUsuarioId())
-        .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado con id: " + request.getUsuarioId()));
+        .orElseThrow(
+            () -> new ResourceNotFoundException("Usuario no encontrado con id: " + request.getUsuarioId()));
 
     Carrera carrera = carreraRepository.findById(request.getCarreraId())
-        .orElseThrow(() -> new ResourceNotFoundException("Carrera no encontrada con id: " + request.getCarreraId()));
+        .orElseThrow(
+            () -> new ResourceNotFoundException("Carrera no encontrada con id: " + request.getCarreraId()));
 
     // Validar que no exista ya la asignación
     if (usuarioCarreraRepository.existsByUsuario_IdUsuarioAndCarrera_IdCarrera(
@@ -103,7 +103,7 @@ public class UsuarioCarreraService {
 
   @Transactional(readOnly = true)
   public List<CarreraSimpleResponse> findCarrerasByUsuario(Long usuarioId) {
-    Usuario usuario = usuarioRepository.findById(usuarioId)
+    usuarioRepository.findById(usuarioId)
         .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado con id: " + usuarioId));
 
     List<UsuarioCarrera> asignaciones = usuarioCarreraRepository
@@ -123,7 +123,7 @@ public class UsuarioCarreraService {
 
   @Transactional(readOnly = true)
   public List<UsuarioCarreraResponse> findUsuariosByCarrera(Long carreraId) {
-    Carrera carrera = carreraRepository.findById(carreraId)
+    carreraRepository.findById(carreraId)
         .orElseThrow(() -> new ResourceNotFoundException("Carrera no encontrada con id: " + carreraId));
 
     List<UsuarioCarrera> asignaciones = usuarioCarreraRepository

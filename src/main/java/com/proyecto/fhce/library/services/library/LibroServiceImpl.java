@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.proyecto.fhce.library.dto.request.library.BusquedaLibroRequest;
-import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest.AutorItem;
 import com.proyecto.fhce.library.dto.request.library.LibroRequest;
 import com.proyecto.fhce.library.dto.response.PageResponse;

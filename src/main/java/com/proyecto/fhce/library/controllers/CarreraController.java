@@ -2,7 +2,6 @@ package com.proyecto.fhce.library.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,8 +28,11 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/carreras")
 @Tag(name = "Carreras", description = "Gestión de carreras académicas")
 public class CarreraController {
-  @Autowired
-  private CarreraService carreraService;
+  private final CarreraService carreraService;
+
+  CarreraController(CarreraService carreraService) {
+    this.carreraService = carreraService;
+  }
 
   @GetMapping
   public ResponseEntity<ApiResponse<List<CarreraResponse>>> findAll() {

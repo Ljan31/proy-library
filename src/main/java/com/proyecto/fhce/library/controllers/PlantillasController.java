@@ -3,7 +3,6 @@ package com.proyecto.fhce.library.controllers;
 import java.io.IOException;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -133,37 +132,38 @@ public class PlantillasController {
         .body(archivo);
   }
 
-  private String determinarContentType(String nombreArchivo) {
+  // private String determinarContentType(String nombreArchivo) {
 
-    if (nombreArchivo == null) {
-      return MediaType.APPLICATION_OCTET_STREAM_VALUE;
-    }
+  // if (nombreArchivo == null) {
+  // return MediaType.APPLICATION_OCTET_STREAM_VALUE;
+  // }
 
-    String nombre = nombreArchivo.toLowerCase();
+  // String nombre = nombreArchivo.toLowerCase();
 
-    if (nombre.endsWith(".pdf")) {
-      return MediaType.APPLICATION_PDF_VALUE;
-    }
+  // if (nombre.endsWith(".pdf")) {
+  // return MediaType.APPLICATION_PDF_VALUE;
+  // }
 
-    if (nombre.endsWith(".docx")) {
-      return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-    }
+  // if (nombre.endsWith(".docx")) {
+  // return
+  // "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  // }
 
-    if (nombre.endsWith(".doc")) {
-      return "application/msword";
-    }
+  // if (nombre.endsWith(".doc")) {
+  // return "application/msword";
+  // }
 
-    if (nombre.endsWith(".png")) {
-      return MediaType.IMAGE_PNG_VALUE;
-    }
+  // if (nombre.endsWith(".png")) {
+  // return MediaType.IMAGE_PNG_VALUE;
+  // }
 
-    if (nombre.endsWith(".jpg") ||
-        nombre.endsWith(".jpeg")) {
-      return MediaType.IMAGE_JPEG_VALUE;
-    }
+  // if (nombre.endsWith(".jpg") ||
+  // nombre.endsWith(".jpeg")) {
+  // return MediaType.IMAGE_JPEG_VALUE;
+  // }
 
-    return MediaType.APPLICATION_OCTET_STREAM_VALUE;
-  }
+  // return MediaType.APPLICATION_OCTET_STREAM_VALUE;
+  // }
 
   private Long obtenerUsuarioId(Authentication authentication) {
     UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();

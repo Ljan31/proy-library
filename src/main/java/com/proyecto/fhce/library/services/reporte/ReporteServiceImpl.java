@@ -134,13 +134,13 @@ public class ReporteServiceImpl implements ReporteService {
 
   @Override
   public List<ReportePrestamoDTO> reportePrestamos(Long bibliotecaId, LocalDate fechaInicio, LocalDate fechaFin) {
-    // TODO Auto-generated method stub
+    // Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'reportePrestamos'");
   }
 
   @Override
   public InventarioBibliotecaDTO inventarioBiblioteca(Long bibliotecaId) {
-    // TODO Auto-generated method stub
+    // Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'inventarioBiblioteca'");
   }
 

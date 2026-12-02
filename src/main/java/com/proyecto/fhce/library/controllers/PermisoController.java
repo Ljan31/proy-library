@@ -3,7 +3,6 @@ package com.proyecto.fhce.library.controllers;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -25,8 +24,11 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/permisos")
 public class PermisoController {
-  @Autowired
-  private PermisoService permisoService;
+  private final PermisoService permisoService;
+
+  PermisoController(PermisoService permisoService) {
+    this.permisoService = permisoService;
+  }
 
   @GetMapping
   public ResponseEntity<ApiResponse<List<PermisoResponse>>> findAll() {

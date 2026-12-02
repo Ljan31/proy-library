@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,12 +21,16 @@ import com.proyecto.fhce.library.services.library.ReservaServiceImpl;
 @Service
 public class AsignacionReservaService {
   private static final Logger log = LoggerFactory.getLogger(ReservaServiceImpl.class);
-  @Autowired
-  private ReservaRepository reservaRepository;
-  @Autowired
-  private EjemplarRepository ejemplarRepository;
-  @Autowired
-  private ConfiguracionPrestamoService configuracionService;
+  private final ReservaRepository reservaRepository;
+  private final EjemplarRepository ejemplarRepository;
+  private final ConfiguracionPrestamoService configuracionService;
+
+  public AsignacionReservaService(ReservaRepository reservaRepository, EjemplarRepository ejemplarRepository,
+      ConfiguracionPrestamoService configuracionService) {
+    this.reservaRepository = reservaRepository;
+    this.ejemplarRepository = ejemplarRepository;
+    this.configuracionService = configuracionService;
+  }
 
   @Transactional
   public void detectarYAsignarDisponibles() {

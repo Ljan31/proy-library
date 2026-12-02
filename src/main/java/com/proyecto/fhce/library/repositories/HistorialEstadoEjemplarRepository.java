@@ -6,12 +6,10 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 
 import com.proyecto.fhce.library.entities.HistorialEstadoEjemplar;
 import com.proyecto.fhce.library.enums.EstadoEjemplar;
 
-@Repository
 public interface HistorialEstadoEjemplarRepository extends JpaRepository<HistorialEstadoEjemplar, Long> {
 
   List<HistorialEstadoEjemplar> findByEjemplar_IdEjemplar(Long ejemplarId);

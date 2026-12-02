@@ -2,7 +2,6 @@ package com.proyecto.fhce.library.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,8 +31,11 @@ import jakarta.validation.Valid;
 @SecurityRequirement(name = "bearer-jwt")
 public class UsuarioCarreraController {
 
-  @Autowired
-  private UsuarioCarreraService usuarioCarreraService;
+  private final UsuarioCarreraService usuarioCarreraService;
+
+  public UsuarioCarreraController(UsuarioCarreraService usuarioCarreraService) {
+    this.usuarioCarreraService = usuarioCarreraService;
+  }
 
   @Operation(summary = "Obtener carreras de un usuario", description = "Lista todas las carreras asignadas a un usuario")
   @GetMapping("/usuario/{usuarioId}")

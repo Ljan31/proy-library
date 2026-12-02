@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -21,7 +20,6 @@ import com.proyecto.fhce.library.dto.response.library.BibliotecaResponse;
 import com.proyecto.fhce.library.dto.response.library.BibliotecaSimpleResponse;
 import com.proyecto.fhce.library.dto.response.library.EstadisticasBibliotecaResponse;
 import com.proyecto.fhce.library.dto.response.users.EncargadoSimpleResponse;
-import com.proyecto.fhce.library.dto.response.users.UsuarioSimpleResponse;
 import com.proyecto.fhce.library.entities.Biblioteca;
 import com.proyecto.fhce.library.entities.BibliotecaEncargado;
 import com.proyecto.fhce.library.entities.Carrera;
@@ -698,11 +696,11 @@ public class BibliotecaServiceImpl implements BibliotecaService {
     return response;
   }
 
-  private BibliotecaSimpleResponse mapToSimpleResponse(Biblioteca biblioteca) {
-    BibliotecaSimpleResponse response = new BibliotecaSimpleResponse();
-    response.setId_biblioteca(biblioteca.getId_biblioteca());
-    response.setNombre(biblioteca.getNombre());
-    response.setTipoBiblioteca(biblioteca.getTipoBiblioteca());
-    return response;
-  }
+  // private BibliotecaSimpleResponse mapToSimpleResponse(Biblioteca biblioteca) {
+  // BibliotecaSimpleResponse response = new BibliotecaSimpleResponse();
+  // response.setId_biblioteca(biblioteca.getId_biblioteca());
+  // response.setNombre(biblioteca.getNombre());
+  // response.setTipoBiblioteca(biblioteca.getTipoBiblioteca());
+  // return response;
+  // }
 }

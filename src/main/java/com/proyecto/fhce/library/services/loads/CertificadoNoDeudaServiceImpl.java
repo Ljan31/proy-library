@@ -54,7 +54,7 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
   private final SancionRepository sancionRepository;
   private final PrestamoRepository prestamoRepository;
   private final BibliotecaRepository bibliotecaRepository;
-  private final NotificacionService notificacionService;
+  // private final NotificacionService notificacionService;
   private final CertificadoDocxService certificadoDocxService;
   private final DocxToPdfConverter pdfConverter;
   private final SolicitudCertificadoRepository solicitudCertificadoRepository;
@@ -75,7 +75,7 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
     this.usuarioRepository = usuarioRepository;
     this.prestamoRepository = prestamoRepository;
     this.bibliotecaRepository = bibliotecaRepository;
-    this.notificacionService = notificacionService;
+    // this.notificacionService = notificacionService;
     this.certificadoDocxService = certificadoDocxService;
     this.pdfConverter = pdfConverter;
     this.solicitudCertificadoRepository = solicitudCertificadoRepository;
@@ -89,7 +89,7 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
       Collection<? extends GrantedAuthority> authorities) {
     boolean esAdmin = tieneRol(authorities, "ROLE_ADMIN");
     boolean esBibliotecario = tieneRol(authorities, "ROLE_BIBLIOTECARIO");
-    boolean esEstudiante = tieneRol(authorities, "ROLE_ESTUDIANTE");
+    // boolean esEstudiante = tieneRol(authorities, "ROLE_ESTUDIANTE");
 
     Biblioteca biblioteca = bibliotecaRepository.findById(request.getBibliotecaId())
         .orElseThrow(() -> new ResourceNotFoundException("Biblioteca no encontrada"));

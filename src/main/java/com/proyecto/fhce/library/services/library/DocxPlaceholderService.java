@@ -35,8 +35,6 @@ import org.docx4j.wml.Tbl;
 import org.docx4j.wml.Tc;
 import org.docx4j.wml.Text;
 import org.docx4j.wml.Tr;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Service
 public class DocxPlaceholderService {
@@ -47,7 +45,8 @@ public class DocxPlaceholderService {
     this.imagenConfig = imagenConfig;
   }
 
-  private static final Logger log = LoggerFactory.getLogger(FormatoCertificadoService.class);
+  // private static final Logger log =
+  // LoggerFactory.getLogger(FormatoCertificadoService.class);
   private static final Pattern PLACEHOLDER = Pattern.compile("\\{\\{([^}]+)\\}\\}");
   private static final Pattern IMAGE_MARKER = Pattern.compile("\\+\\+\\+IMAGE\\(([^)]+)\\)\\+\\+\\+");
 

@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+// import org.slf4j.Logger;
+// import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;
 import org.springframework.security.core.GrantedAuthority;
 
@@ -34,7 +34,8 @@ import com.proyecto.fhce.library.services.DocxToPdfConverter;
 @Transactional
 public class FormatoCertificadoService {
 
-  private static final Logger log = LoggerFactory.getLogger(FormatoCertificadoService.class);
+  // private static final Logger log =
+  // LoggerFactory.getLogger(FormatoCertificadoService.class);
   private static final List<String> EXTENSIONES_PERMITIDAS = List.of(".docx");
   private static final long TAMANIO_MAXIMO = 10 * 1024 * 1024; // 10 MB
 

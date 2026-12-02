@@ -15,7 +15,6 @@ import com.proyecto.fhce.library.entities.Reserva;
  * service obtiene del JWT) y filtran por él: no existe forma de pedir datos
  * de otro usuario.
  */
-@org.springframework.stereotype.Repository
 public interface ReporteEstudianteRepository extends Repository<Prestamo, Long> {
 
   @Query("SELECT COUNT(p) FROM Prestamo p WHERE p.usuario.idUsuario = :usuarioId")

@@ -9,7 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.proyecto.fhce.library.dto.reportes.certificado.*;
 import com.proyecto.fhce.library.entities.CertificadoNoDeuda;
 import com.proyecto.fhce.library.entities.SolicitudCertificado;
-import com.proyecto.fhce.library.enums.EstadoCertificado;
 import com.proyecto.fhce.library.repositories.CertificadoNoDeudaRepository;
 
 @Service

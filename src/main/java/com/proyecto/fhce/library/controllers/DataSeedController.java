@@ -1,10 +1,8 @@
 package com.proyecto.fhce.library.controllers;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.proyecto.fhce.library.dto.response.ApiResponse;
@@ -15,8 +13,11 @@ import com.proyecto.fhce.library.services.DataSeedService;
 @RequestMapping("/api/seed")
 public class DataSeedController {
 
-  @Autowired
-  private DataSeedService dataSeedService;
+  private final DataSeedService dataSeedService;
+
+  DataSeedController(DataSeedService dataSeedService) {
+    this.dataSeedService = dataSeedService;
+  }
 
   // ⚠️ Este endpoint solo para desarrollo/test
   @PostMapping

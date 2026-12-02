@@ -14,10 +14,7 @@ import com.proyecto.fhce.library.dto.SancionDTO.SancionManualRequestDTO;
 import com.proyecto.fhce.library.dto.SancionDTO.SancionResponseDTO;
 import com.proyecto.fhce.library.dto.SancionDTO.SancionResumenDTO;
 import com.proyecto.fhce.library.dto.request.CrearNotificacionRequest;
-import com.proyecto.fhce.library.dto.response.loads.ConfiguracionPrestamoResponseDTO;
 import com.proyecto.fhce.library.entities.ConfiguracionPrestamo;
-import com.proyecto.fhce.library.entities.Ejemplar;
-import com.proyecto.fhce.library.entities.Persona;
 import com.proyecto.fhce.library.entities.Prestamo;
 import com.proyecto.fhce.library.entities.Sancion;
 import com.proyecto.fhce.library.entities.Usuario;
@@ -33,7 +30,6 @@ import com.proyecto.fhce.library.exception.SancionException.SancionNoActivaExcep
 import com.proyecto.fhce.library.exception.SancionException.SancionNotFoundException;
 import com.proyecto.fhce.library.mapper.SancionMapper;
 import com.proyecto.fhce.library.repositories.BibliotecaRepository;
-import com.proyecto.fhce.library.repositories.PersonaRepository;
 import com.proyecto.fhce.library.repositories.PrestamoRepository;
 import com.proyecto.fhce.library.repositories.SancionRepository;
 import com.proyecto.fhce.library.repositories.UserRepository;
@@ -44,7 +40,7 @@ import com.proyecto.fhce.library.services.notificaciones.NotificacionService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
+// import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
 
@@ -840,15 +836,15 @@ public class SancionService {
     return true;
   }
 
-  private int calcularDiasRetraso(Prestamo prestamo) {
-    LocalDate fechaDevolucionReal = prestamo.getFechaDevolucionReal() != null
-        ? prestamo.getFechaDevolucionReal().toLocalDate()
-        : LocalDate.now();
+  // private int calcularDiasRetraso(Prestamo prestamo) {
+  // LocalDate fechaDevolucionReal = prestamo.getFechaDevolucionReal() != null
+  // ? prestamo.getFechaDevolucionReal().toLocalDate()
+  // : LocalDate.now();
 
-    return (int) ChronoUnit.DAYS.between(
-        prestamo.getFechaDevolucionEstimada(),
-        fechaDevolucionReal);
-  }
+  // return (int) ChronoUnit.DAYS.between(
+  // prestamo.getFechaDevolucionEstimada(),
+  // fechaDevolucionReal);
+  // }
 
   private Sancion construirSancionPorRetraso(
       Prestamo prestamo,
@@ -877,13 +873,13 @@ public class SancionService {
     return sancion;
   }
 
-  private Long obtenerRolIdDelUsuario(Usuario usuario) {
-    // Toma el primer rol del usuario para resolver la configuración
-    return usuario.getRoles().stream()
-        .findFirst()
-        .map(rol -> rol.getId_role())
-        .orElse(null);
-  }
+  // private Long obtenerRolIdDelUsuario(Usuario usuario) {
+  // // Toma el primer rol del usuario para resolver la configuración
+  // return usuario.getRoles().stream()
+  // .findFirst()
+  // .map(rol -> rol.getId_role())
+  // .orElse(null);
+  // }
 
   private Sancion obtenerSancionOException(Long idSancion) {
     return sancionRepository.findById(idSancion)

@@ -1,6 +1,5 @@
 package com.proyecto.fhce.library.services.library;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest.EdicionLoteItem;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest.EjemplarLoteItem;
@@ -8,14 +7,12 @@ import com.proyecto.fhce.library.dto.response.library.*;
 import com.proyecto.fhce.library.entities.*;
 import com.proyecto.fhce.library.enums.EstadoEjemplar;
 import com.proyecto.fhce.library.enums.TipoArchivo;
-import com.proyecto.fhce.library.exception.BusinessException;
 import com.proyecto.fhce.library.exception.DuplicateResourceException;
 import com.proyecto.fhce.library.exception.ResourceNotFoundException;
 import com.proyecto.fhce.library.repositories.*;
 import com.proyecto.fhce.library.security.SecurityService;
 import com.proyecto.fhce.library.services.AuditoriaService;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -36,27 +33,25 @@ public class LibroLoteService {
   private final BibliotecaRepository bibliotecaRepository;
   private final CategoriaLibroRepository categoriaRepository;
   private final AutorRepository autorRepository;
-  private final HistorialEstadoEjemplarRepository historialRepository;
+  // private final HistorialEstadoEjemplarRepository historialRepository;
   private final StorageService storageService;
-  private final SecurityService securityService;
-  private final ObjectMapper objectMapper;
+  // private final SecurityService securityService;
   private final AuditoriaService auditoriaService;
 
   public LibroLoteService(LibroRepository libroRepository, EdicionRepository edicionRepository,
       EjemplarRepository ejemplarRepository, BibliotecaRepository bibliotecaRepository,
       CategoriaLibroRepository categoriaRepository, AutorRepository autorRepository,
       HistorialEstadoEjemplarRepository historialRepository, StorageService storageService,
-      SecurityService securityService, ObjectMapper objectMapper, AuditoriaService auditoriaService) {
+      SecurityService securityService, AuditoriaService auditoriaService) {
     this.libroRepository = libroRepository;
     this.edicionRepository = edicionRepository;
     this.ejemplarRepository = ejemplarRepository;
     this.bibliotecaRepository = bibliotecaRepository;
     this.categoriaRepository = categoriaRepository;
     this.autorRepository = autorRepository;
-    this.historialRepository = historialRepository;
+    // this.historialRepository = historialRepository;
     this.storageService = storageService;
-    this.securityService = securityService;
-    this.objectMapper = objectMapper;
+    // this.securityService = securityService;
     this.auditoriaService = auditoriaService;
   }
 
@@ -272,15 +267,15 @@ public class LibroLoteService {
 
   // ── Helpers ──────────────────────────────────────────────────────────────
 
-  private void registrarAlta(Ejemplar ejemplar) {
-    HistorialEstadoEjemplar h = new HistorialEstadoEjemplar();
-    h.setEjemplar(ejemplar);
-    h.setEstadoAnterior(null);
-    h.setEstadoNuevo(EstadoEjemplar.DISPONIBLE);
-    h.setMotivo("Alta por carga en lote");
-    h.setUsuarioCambio(securityService.getCurrentUser());
-    historialRepository.save(h);
-  }
+  // private void registrarAlta(Ejemplar ejemplar) {
+  // HistorialEstadoEjemplar h = new HistorialEstadoEjemplar();
+  // h.setEjemplar(ejemplar);
+  // h.setEstadoAnterior(null);
+  // h.setEstadoNuevo(EstadoEjemplar.DISPONIBLE);
+  // h.setMotivo("Alta por carga en lote");
+  // h.setUsuarioCambio(securityService.getCurrentUser());
+  // historialRepository.save(h);
+  // }
 
   private LibroLoteResponse buildResponse(Libro libro,
       List<LibroLoteResponse.EdicionLoteResult> edicionResults,

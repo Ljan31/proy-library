@@ -3,7 +3,6 @@ package com.proyecto.fhce.library.services.reporte;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -88,7 +87,7 @@ public class ReporteGraficoService {
       ultimo = ym;
     }
 
-    // Si el usuario eligió fechas se muestra TODO su rango (con ceros);
+    // Si el usuario eligió fechas se muestra all su rango (con ceros);
     // si el rango es absurdamente largo se acota a donde hay datos.
     YearMonth inicio = fechaInicio != null ? YearMonth.from(fechaInicio) : primero;
     YearMonth fin = fechaFin != null ? YearMonth.from(fechaFin) : ultimo;

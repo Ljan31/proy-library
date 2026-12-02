@@ -1,6 +1,5 @@
 package com.proyecto.fhce.library.services.library;
 
-import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -12,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.proyecto.fhce.library.dto.response.library.FormatoCertificadoResponse;
 import com.proyecto.fhce.library.dto.response.library.UserCertificadoResponse;
 import com.proyecto.fhce.library.entities.FormatoCertificado;
 import com.proyecto.fhce.library.entities.Usuario;

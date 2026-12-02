@@ -1,6 +1,5 @@
 package com.proyecto.fhce.library.entities;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 

@@ -2,8 +2,6 @@ package com.proyecto.fhce.library.dto.response.library;
 
 import java.util.List;
 
-import jakarta.validation.constraints.Size;
-
 /**
  * Resultado de la carga en lote.
  * Devuelve exactamente lo que se creó para que el frontend

@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,7 +15,6 @@ import com.proyecto.fhce.library.dto.response.BibliotecaEncargadoResponse;
 import com.proyecto.fhce.library.dto.response.users.UsuarioSimpleResponse;
 import com.proyecto.fhce.library.entities.Biblioteca;
 import com.proyecto.fhce.library.entities.BibliotecaEncargado;
-import com.proyecto.fhce.library.entities.Role;
 import com.proyecto.fhce.library.entities.Usuario;
 import com.proyecto.fhce.library.enums.RolEncargado;
 import com.proyecto.fhce.library.exception.BusinessException;
@@ -145,7 +143,7 @@ public class BibliotecaEncargadoService {
       // 4. Si ya no tiene ninguno → quitar ROLE_AUXILIAR
       if (!tieneOtrosEncargos) {
 
-        Role rolAuxiliar = roleRepository.findByName("ROLE_AUXILIAR")
+        roleRepository.findByName("ROLE_AUXILIAR")
             .orElseThrow(() -> new ResourceNotFoundException("Rol AUXILIAR no encontrado"));
 
         usuario.getRoles().removeIf(r -> r.getName().equals("ROLE_AUXILIAR"));

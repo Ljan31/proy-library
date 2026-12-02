@@ -409,9 +409,9 @@ public class SolicitudCertificadoService {
             solicitud.getUsuario().getPersona().getNombre()
         : solicitud.getNombres() + " " + solicitud.getApellidos();
 
-    String idSolicitante = solicitud.getUsuario() != null
-        ? solicitud.getUsuario().getId_usuario().toString()
-        : solicitud.getCi();
+    // String idSolicitante = solicitud.getUsuario() != null
+    // ? solicitud.getUsuario().getId_usuario().toString()
+    // : solicitud.getCi();
 
     // Razón del certificado
     String nombreRazon = solicitud.getRazonCertificado() != null
