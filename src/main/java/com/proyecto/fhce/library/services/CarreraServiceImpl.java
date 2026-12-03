@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.CarreraRequest;
 import com.proyecto.fhce.library.dto.response.CarreraDetalleResponse;
 import com.proyecto.fhce.library.dto.response.CarreraResponse;
@@ -46,7 +48,7 @@ public class CarreraServiceImpl implements CarreraService {
 
     Carrera saved = carreraRepository.save(carrera);
 
-    auditoriaService.registrar("CREAR_CARRERA", "Carreras",
+    auditoriaService.registrar(AuditoriaAcciones.CREAR_CARRERA, AuditoriaTablas.CARRERAS,
         saved.getId_carrera(), null, saved.getNombre_carrera(), null);
 
     return mapToResponse(saved);
@@ -71,7 +73,7 @@ public class CarreraServiceImpl implements CarreraService {
 
     Carrera updated = carreraRepository.save(carrera);
 
-    auditoriaService.registrar("ACTUALIZAR_CARRERA", "Carreras",
+    auditoriaService.registrar(AuditoriaAcciones.ACTUALIZAR_CARRERA, AuditoriaTablas.CARRERAS,
         updated.getId_carrera(), nombreAnterior, updated.getNombre_carrera(), null);
 
     return mapToResponse(updated);
@@ -99,7 +101,7 @@ public class CarreraServiceImpl implements CarreraService {
 
     carreraRepository.delete(carrera);
 
-    auditoriaService.registrar("ELIMINAR_CARRERA", "Carreras",
+    auditoriaService.registrar(AuditoriaAcciones.ELIMINAR_CARRERA, AuditoriaTablas.CARRERAS,
         carrera.getId_carrera(), carrera.getNombre_carrera(), null, null);
   }
 

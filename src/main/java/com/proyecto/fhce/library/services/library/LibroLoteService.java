@@ -1,5 +1,7 @@
 package com.proyecto.fhce.library.services.library;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest.EdicionLoteItem;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest.EjemplarLoteItem;
@@ -255,8 +257,8 @@ public class LibroLoteService {
         totalEjemplares);
 
     auditoriaService.registrar(
-        "CREAR_LIBRO_LOTE",
-        "Libros",
+        AuditoriaAcciones.CREAR_LIBRO_LOTE,
+        AuditoriaTablas.LIBROS,
         libro.getIdLibro(),
         null,
         valoresNuevos,

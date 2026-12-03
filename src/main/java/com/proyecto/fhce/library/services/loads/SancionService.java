@@ -6,6 +6,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.SancionDTO.CondonacionRequestDTO;
 import com.proyecto.fhce.library.dto.SancionDTO.EstadoSancionUsuarioDTO;
 import com.proyecto.fhce.library.dto.SancionDTO.PagoMultaRequestDTO;
@@ -231,8 +233,8 @@ public class SancionService {
     Sancion guardada = sancionRepository.save(sancion);
 
     auditoriaService.registrar(
-        "REGISTRAR_SANCION_MANUAL",
-        "sanciones",
+        AuditoriaAcciones.REGISTRAR_SANCION_MANUAL,
+        AuditoriaTablas.SANCIONES,
         guardada.getIdSancion(),
         null,
         String.format(
@@ -329,8 +331,8 @@ public class SancionService {
     }
     Sancion actualizada = sancionRepository.save(sancion);
     auditoriaService.registrar(
-        "REGISTRAR_REPOSICION_FISICA",
-        "sanciones",
+        AuditoriaAcciones.REGISTRAR_REPOSICION_FISICA,
+        AuditoriaTablas.SANCIONES,
         actualizada.getIdSancion(),
         "Reposición pendiente",
         "Reposición física registrada. Ejemplar habilitado: "
@@ -554,8 +556,8 @@ public class SancionService {
     Sancion actualizada = sancionRepository.save(sancion);
 
     auditoriaService.registrar(
-        "REGISTRAR_PAGO_SANCION",
-        "sanciones",
+        AuditoriaAcciones.REGISTRAR_PAGO_SANCION,
+        AuditoriaTablas.SANCIONES,
         actualizada.getIdSancion(),
         String.format(
             "Estado: %s, monto: %s",
@@ -585,8 +587,8 @@ public class SancionService {
     Sancion actualizada = sancionRepository.save(sancion);
 
     auditoriaService.registrar(
-        "CONDONAR_SANCION",
-        "sanciones",
+        AuditoriaAcciones.CONDONAR_SANCION,
+        AuditoriaTablas.SANCIONES,
         actualizada.getIdSancion(),
         String.format(
             "Estado: %s, monto: %s",

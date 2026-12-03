@@ -15,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.ActualizarResponsableRequest;
 import com.proyecto.fhce.library.dto.response.library.FormatoCertificadoResponse;
 import com.proyecto.fhce.library.entities.Biblioteca;
@@ -134,8 +136,8 @@ public class FormatoCertificadoService {
           TipoArchivo.PLANTILLAS_CERTIFICADO);
     }
     auditoriaService.registrar(
-        "SUBIR_PLANTILLA_CERTIFICADO",
-        "Formatos_certificado",
+        AuditoriaAcciones.SUBIR_PLANTILLA_CERTIFICADO,
+        AuditoriaTablas.FORMATOS_CERTIFICADO,
         guardado.getIdFormato(),
         valoresAnteriores,
         mapToResponse(guardado), bibliotecaId);
@@ -240,8 +242,8 @@ public class FormatoCertificadoService {
     FormatoCertificado guardado = formatoRepo.save(formato);
     FormatoCertificadoResponse valoresNuevos = mapToResponse(guardado);
     auditoriaService.registrar(
-        "ACTUALIZAR_IMAGEN_CERTIFICADO",
-        "Formatos_certificado",
+        AuditoriaAcciones.ACTUALIZAR_IMAGEN_CERTIFICADO,
+        AuditoriaTablas.FORMATOS_CERTIFICADO,
         guardado.getIdFormato(),
         valoresAnteriores.getFirmaUrl() + " - " + valoresAnteriores.getSelloUrl(),
         valoresNuevos.getFirmaUrl() + " - " + valoresNuevos.getSelloUrl(), bibliotecaId);
@@ -307,8 +309,8 @@ public class FormatoCertificadoService {
 
     FormatoCertificado guardado = formatoRepo.save(formato);
     auditoriaService.registrar(
-        "ACTUALIZAR_RESPONSABLE_CERTIFICADO",
-        "Formatos_certificado",
+        AuditoriaAcciones.ACTUALIZAR_RESPONSABLE_CERTIFICADO,
+        AuditoriaTablas.FORMATOS_CERTIFICADO,
         guardado.getIdFormato(),
         responsable.getCargoResponsable() + " - " + responsable.getNombreResponsable(),
         formato.getCargoResponsable() + " - " + formato.getNombreResponsable(), bibliotecaId);

@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.BibliotecaRequest;
 import com.proyecto.fhce.library.dto.response.CarreraSimpleResponse;
 import com.proyecto.fhce.library.dto.response.library.BibliotecaResponse;
@@ -125,7 +127,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 
     Biblioteca saved = bibliotecaRepository.save(biblioteca);
 
-    auditoriaService.registrar("CREAR_BIBLIOTECA", "Bibliotecas",
+    auditoriaService.registrar(AuditoriaAcciones.CREAR_BIBLIOTECA, AuditoriaTablas.BIBLIOTECAS,
         saved.getId_biblioteca(), null, saved.getNombre(), saved.getId_biblioteca());
 
     return mapToResponse(saved);
@@ -190,7 +192,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 
     Biblioteca updated = bibliotecaRepository.save(biblioteca);
     BibliotecaResponse valoresNuevos = mapToResponse(biblioteca);
-    auditoriaService.registrar("ACTUALIZAR_BIBLIOTECA", "Bibliotecas",
+    auditoriaService.registrar(AuditoriaAcciones.ACTUALIZAR_BIBLIOTECA, AuditoriaTablas.BIBLIOTECAS,
         updated.getId_biblioteca(), valoresAnteriores, valoresNuevos, updated.getId_biblioteca());
 
     return valoresNuevos;
@@ -275,7 +277,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
     if (logoUrl != null && !logoUrl.isBlank()) {
       storageService.eliminar(logoUrl, TipoArchivo.LOGOS);
     }
-    auditoriaService.registrar("ELIMINAR_BIBLIOTECA", "Bibliotecas",
+    auditoriaService.registrar(AuditoriaAcciones.ELIMINAR_BIBLIOTECA, AuditoriaTablas.BIBLIOTECAS,
         biblioteca.getId_biblioteca(), biblioteca.getNombre(), null, biblioteca.getId_biblioteca());
   }
 
@@ -313,7 +315,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 
     bibliotecaRepository.save(biblioteca);
 
-    auditoriaService.registrar("CAMBIAR_ESTADO_BIBLIOTECA", "Bibliotecas",
+    auditoriaService.registrar(AuditoriaAcciones.CAMBIAR_ESTADO_BIBLIOTECA, AuditoriaTablas.BIBLIOTECAS,
         biblioteca.getId_biblioteca(), estadoAnterior, nuevoEstado, biblioteca.getId_biblioteca());
   }
 
@@ -411,7 +413,7 @@ public class BibliotecaServiceImpl implements BibliotecaService {
         be.setRespaldoUrl(respaldoUrl);
       }
       biblioteca.getEncargados().add(be);
-      auditoriaService.registrar("ASIGNAR_ENCARGADO_BIBLIOTECA", "Biblioteca_encargados",
+      auditoriaService.registrar(AuditoriaAcciones.ASIGNAR_ENCARGADO_BIBLIOTECA, AuditoriaTablas.BIBLIOTECA_ENCARGADOS,
           biblioteca.getId_biblioteca(), null, "Encargado: " +
               be.getUsuario().getUsername(),
           biblioteca.getId_biblioteca());
@@ -462,8 +464,8 @@ public class BibliotecaServiceImpl implements BibliotecaService {
 
     encargadoRepository.save(encargado);
     auditoriaService.registrar(
-        "ACTUALIZAR_RESPALDO_ENCARGADO",
-        "Biblioteca_encargados",
+        AuditoriaAcciones.ACTUALIZAR_RESPALDO_ENCARGADO,
+        AuditoriaTablas.BIBLIOTECA_ENCARGADOS,
         bibliotecaId,
         respaldoAnterior,
         imagenUrl, biblioteca.getId_biblioteca());

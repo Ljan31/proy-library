@@ -15,6 +15,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.ReglasPrestamoDTO;
 import com.proyecto.fhce.library.dto.SancionDTO.EstadoSancionUsuarioDTO;
 import com.proyecto.fhce.library.dto.request.library.CancelarReservaRequest;
@@ -340,8 +342,8 @@ public class ReservaServiceImpl implements ReservaService {
     Reserva updated = reservaRepository.save(reserva);
     log.info("Reserva id={} convertida en préstamo id={}", reserva.getIdReserva(), prestamoResponse.getId_prestamo());
     auditoriaService.registrar(
-        "CONVERTIR_RESERVA_PRESTAMO",
-        "Reservas",
+        AuditoriaAcciones.CONVERTIR_RESERVA_PRESTAMO,
+        AuditoriaTablas.RESERVAS,
         updated.getIdReserva(),
         Map.of("estado", estadoAnterior.name()),
         Map.of(

@@ -15,6 +15,8 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.ReglasPrestamoDTO;
 import com.proyecto.fhce.library.dto.SancionDTO.EstadoSancionUsuarioDTO;
 import com.proyecto.fhce.library.dto.request.loads.DevolucionRequest;
@@ -364,7 +366,7 @@ public class PrestamoServiceImpl implements PrestamoService {
         saved.getIdPrestamo(), usuario.getId_usuario(), ejemplar.getIdEjemplar());
 
     // // Audit
-    auditoriaService.registrar("CREAR_PRESTAMO", "Prestamos", saved.getIdPrestamo(),
+    auditoriaService.registrar(AuditoriaAcciones.CREAR_PRESTAMO, AuditoriaTablas.PRESTAMOS, saved.getIdPrestamo(),
         null, "Préstamo creado para usuario: " + usuario.getUsername(), request.getBibliotecaId());
 
     // // Notification
@@ -469,7 +471,8 @@ public class PrestamoServiceImpl implements PrestamoService {
     valoresNuevos.put("observaciones", updated.getObservaciones());
     valoresNuevos.put("bibliotecario", bibliotecario.getUsername());
     // // Audit
-    auditoriaService.registrar("DEVOLUCION_PRESTAMO", "Prestamos", updated.getIdPrestamo(),
+    auditoriaService.registrar(AuditoriaAcciones.DEVOLUCION_PRESTAMO, AuditoriaTablas.PRESTAMOS,
+        updated.getIdPrestamo(),
         valoresAnteriores,
         valoresNuevos, prestamo.getBiblioteca().getIdBiblioteca());
 
@@ -561,7 +564,7 @@ public class PrestamoServiceImpl implements PrestamoService {
     log.info("Préstamo renovado: id={} renovación #{}", renewed.getIdPrestamo(), renewed.getRenovaciones());
 
     // // Audit
-    auditoriaService.registrar("RENOVAR_PRESTAMO", "Prestamos", renewed.getIdPrestamo(),
+    auditoriaService.registrar(AuditoriaAcciones.RENOVAR_PRESTAMO, AuditoriaTablas.PRESTAMOS, renewed.getIdPrestamo(),
         null, "Renovación #" + renewed.getRenovaciones() + ": " +
             request.getMotivo(),
         prestamo.getBiblioteca().getIdBiblioteca());

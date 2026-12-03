@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.response.AuditoriaBibliotecaResponse;
 import com.proyecto.fhce.library.entities.Auditoria;
 import com.proyecto.fhce.library.repositories.AuditoriaRepository;
@@ -18,7 +19,12 @@ import com.proyecto.fhce.library.repositories.BibliotecaEncargadoRepository;
 @Service
 public class AuditoriaBibliotecaService {
 
-  private static final Set<String> TABLAS_VISIBLES = Set.of("Prestamos", "reservas", "sancion", "Ejemplares");
+  // private static final Set<String> TABLAS_VISIBLES = Set.of("Prestamos",
+  // "reservas", "sancion", "Ejemplares");
+  private static final Set<String> TABLAS_VISIBLES = Set.of(
+      AuditoriaTablas.PRESTAMOS, AuditoriaTablas.EJEMPLARES, AuditoriaTablas.EDICIONES, AuditoriaTablas.LIBROS,
+      AuditoriaTablas.SOLICITUDES_CERTIFICADO, AuditoriaTablas.CERTIFICADOS);
+
   private static final int MAX_SIZE = 100;
 
   private final BibliotecaEncargadoRepository encargadoRepository;

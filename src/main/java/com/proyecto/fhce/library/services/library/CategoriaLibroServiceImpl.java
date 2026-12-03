@@ -8,6 +8,8 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.CategoriaLibroRequest;
 import com.proyecto.fhce.library.dto.response.library.CategoriaConConteoResponse;
 import com.proyecto.fhce.library.dto.response.library.CategoriaDetalleResponse;
@@ -53,7 +55,7 @@ public class CategoriaLibroServiceImpl implements CategoriaLibroService {
 
     CategoriaLibro saved = categoriaRepository.save(categoria);
 
-    auditoriaService.registrar("CREAR_CATEGORIA", "libros_categorias",
+    auditoriaService.registrar(AuditoriaAcciones.CREAR_CATEGORIA, AuditoriaTablas.LIBROS_CATEGORIAS,
         saved.getId_categoria(), null, saved.getNombre_categoria(), null);
 
     return mapToResponse(saved);
@@ -80,7 +82,7 @@ public class CategoriaLibroServiceImpl implements CategoriaLibroService {
 
     CategoriaLibro updated = categoriaRepository.save(categoria);
 
-    auditoriaService.registrar("ACTUALIZAR_CATEGORIA", "libros_categorias",
+    auditoriaService.registrar(AuditoriaAcciones.ACTUALIZAR_CATEGORIA, AuditoriaTablas.LIBROS_CATEGORIAS,
         updated.getId_categoria(), nombreAnterior, updated.getNombre_categoria(), null);
 
     return mapToResponse(updated);
@@ -101,7 +103,7 @@ public class CategoriaLibroServiceImpl implements CategoriaLibroService {
 
     categoriaRepository.delete(categoria);
 
-    auditoriaService.registrar("ELIMINAR_CATEGORIA", "libros_categorias",
+    auditoriaService.registrar(AuditoriaAcciones.ELIMINAR_CATEGORIA, AuditoriaTablas.LIBROS_CATEGORIAS,
         categoria.getId_categoria(), categoria.getNombre_categoria(), null, null);
   }
 

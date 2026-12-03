@@ -6,6 +6,8 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.users.UsuarioCarreraRequest;
 import com.proyecto.fhce.library.dto.response.CarreraSimpleResponse;
 import com.proyecto.fhce.library.dto.response.users.UsuarioCarreraResponse;
@@ -58,7 +60,7 @@ public class UsuarioCarreraService {
 
     UsuarioCarrera saved = usuarioCarreraRepository.save(usuarioCarrera);
 
-    auditoriaService.registrar("ASIGNAR_USER_CARRERA", "Usuarios_carreras",
+    auditoriaService.registrar(AuditoriaAcciones.ASIGNAR_USER_CARRERA, AuditoriaTablas.USUARIOS_CARRERAS,
         saved.getId(), null,
         "Usuario: " + usuario.getUsername() + " - Carrera: " +
             carrera.getNombre_carrera(),
@@ -79,7 +81,7 @@ public class UsuarioCarreraService {
       usuarioCarrera.setMatricula(request.getMatricula());
     }
 
-    auditoriaService.registrar("ACTUALIZAR_MATRICULA", "Usuarios_carreras",
+    auditoriaService.registrar(AuditoriaAcciones.ACTUALIZAR_MATRICULA, AuditoriaTablas.USUARIOS_CARRERAS,
         usuarioCarrera.getId(), usuarioCarrera.getMatricula(), request.getMatricula(), null);
 
     UsuarioCarrera updated = usuarioCarreraRepository.save(usuarioCarrera);
@@ -94,7 +96,7 @@ public class UsuarioCarreraService {
 
     usuarioCarreraRepository.delete(usuarioCarrera);
 
-    auditoriaService.registrar("REMOVER_CARRERA", "Usuarios_carreras",
+    auditoriaService.registrar(AuditoriaAcciones.REMOVER_CARRERA, AuditoriaTablas.USUARIOS_CARRERAS,
         usuarioCarrera.getId(),
         "Usuario: " + usuarioCarrera.getUsuario().getUsername() +
             " - Carrera: " + usuarioCarrera.getCarrera().getNombre_carrera(),

@@ -12,6 +12,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.BusquedaLibroRequest;
 import com.proyecto.fhce.library.dto.request.library.LibroLoteRequest.AutorItem;
 import com.proyecto.fhce.library.dto.request.library.LibroRequest;
@@ -92,8 +94,8 @@ public class LibroServiceImpl implements LibroService {
           .getBiblioteca().getIdBiblioteca();
     }
     auditoriaService.registrar(
-        "CREAR_LIBRO",
-        "Libros",
+        AuditoriaAcciones.CREAR_LIBRO,
+        AuditoriaTablas.LIBROS,
         guardado.getIdLibro(),
         null,
         mapToAuditoria(guardado),
@@ -131,8 +133,8 @@ public class LibroServiceImpl implements LibroService {
           .getBiblioteca().getIdBiblioteca();
     }
     auditoriaService.registrar(
-        "ACTUALIZAR_LIBRO",
-        "Libros",
+        AuditoriaAcciones.ACTUALIZAR_LIBRO,
+        AuditoriaTablas.LIBROS,
         actualizado.getIdLibro(),
         anterior,
         mapToAuditoria(actualizado),
@@ -300,8 +302,8 @@ public class LibroServiceImpl implements LibroService {
     libroRepository.delete(libro);
 
     auditoriaService.registrar(
-        "ELIMINAR_LIBRO",
-        "Libros",
+        AuditoriaAcciones.ELIMINAR_LIBRO,
+        AuditoriaTablas.LIBROS,
         id,
         anterior,
         null,

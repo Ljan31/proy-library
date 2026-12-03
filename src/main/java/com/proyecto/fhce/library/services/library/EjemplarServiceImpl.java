@@ -11,6 +11,8 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.EjemplarRequest;
 import com.proyecto.fhce.library.dto.request.library.EjemplarUpdateEstadoRequest;
 import com.proyecto.fhce.library.dto.response.EjemplarAuditoriaResponse;
@@ -102,7 +104,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     // inicial");
 
     EjemplarAuditoriaResponse valoresNuevos = mapToAuditoriaResponse(saved);
-    auditoriaService.registrar("CREATE_EJEMPLAR", "Ejemplares",
+    auditoriaService.registrar(AuditoriaAcciones.CREAR_EJEMPLAR, AuditoriaTablas.EJEMPLARES,
         saved.getIdEjemplar(), null, valoresNuevos, biblioteca.getIdBiblioteca());
 
     return mapToResponse(saved);
@@ -144,7 +146,7 @@ public class EjemplarServiceImpl implements EjemplarService {
 
     Ejemplar updated = ejemplarRepository.save(ejemplar);
     EjemplarAuditoriaResponse nuevo = mapToAuditoriaResponse(updated);
-    auditoriaService.registrar("ACTUALIZAR_EJEMPLAR", "Ejemplares",
+    auditoriaService.registrar(AuditoriaAcciones.ACTUALIZAR_EJEMPLAR, AuditoriaTablas.EJEMPLARES,
         updated.getIdEjemplar(), anterior, nuevo, request.getBibliotecaId());
 
     return mapToResponse(updated);
@@ -165,7 +167,7 @@ public class EjemplarServiceImpl implements EjemplarService {
     // Registrar en historial
     registrarCambioEstado(updated, estadoAnterior, request.getNuevoEstado(), request.getMotivo());
 
-    auditoriaService.registrar("ACTUALIZAR_ESTADO_EJEMPLAR", "Ejemplares",
+    auditoriaService.registrar(AuditoriaAcciones.ACTUALIZAR_ESTADO_EJEMPLAR, AuditoriaTablas.EJEMPLARES,
         updated.getIdEjemplar(), estadoAnterior, request.getNuevoEstado(), ejemplar.getBiblioteca().getIdBiblioteca());
 
     return mapToResponse(updated);
@@ -207,7 +209,7 @@ public class EjemplarServiceImpl implements EjemplarService {
 
     registrarCambioEstado(ejemplar, estadoAnterior, EstadoEjemplar.BAJA, motivo);
 
-    auditoriaService.registrar("DARBAJA_EJEMPLAR", "Ejemplares",
+    auditoriaService.registrar(AuditoriaAcciones.DARBAJA_EJEMPLAR, AuditoriaTablas.EJEMPLARES,
         ejemplar.getIdEjemplar(), null, "Motivo: " + motivo, ejemplar.getBiblioteca().getIdBiblioteca());
   }
 
@@ -225,7 +227,7 @@ public class EjemplarServiceImpl implements EjemplarService {
 
     registrarCambioEstado(ejemplar, estadoAnterior, EstadoEjemplar.PERDIDO, motivo);
 
-    auditoriaService.registrar("REPORTAR_PERDIDA_EJEMPLAR", "Ejemplares",
+    auditoriaService.registrar(AuditoriaAcciones.REPORTAR_PERDIDA_EJEMPLAR, AuditoriaTablas.EJEMPLARES,
         ejemplar.getIdEjemplar(), null, "Motivo: " + motivo, ejemplar.getBiblioteca().getIdBiblioteca());
   }
 
@@ -268,8 +270,8 @@ public class EjemplarServiceImpl implements EjemplarService {
         motivo != null ? motivo : "Reposición física de ejemplar");
 
     auditoriaService.registrar(
-        "HABILITAR_EJEMPLAR_POR_REPOSICION",
-        "Ejemplares",
+        AuditoriaAcciones.HABILITAR_EJEMPLAR_POR_REPOSICION,
+        AuditoriaTablas.EJEMPLARES,
         actualizado.getIdEjemplar(),
         estadoAnterior,
         EstadoEjemplar.DISPONIBLE, ejemplar.getBiblioteca().getIdBiblioteca());
@@ -456,8 +458,8 @@ public class EjemplarServiceImpl implements EjemplarService {
     Long idBib = ejemplar.getBiblioteca().getIdBiblioteca();
     ejemplarRepository.delete(ejemplar);
     auditoriaService.registrar(
-        "ELIMINAR_EJEMPLAR",
-        "Ejemplares",
+        AuditoriaAcciones.ELIMINAR_EJEMPLAR,
+        AuditoriaTablas.EJEMPLARES,
         id,
         valoresAnteriores,
         null,

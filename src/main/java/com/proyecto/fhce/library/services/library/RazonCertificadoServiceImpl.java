@@ -1,5 +1,7 @@
 package com.proyecto.fhce.library.services.library;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.RazonCertificadoRequestDTO;
 import com.proyecto.fhce.library.dto.response.library.RazonCertificadoResponseDTO;
 import com.proyecto.fhce.library.entities.Biblioteca;
@@ -43,8 +45,8 @@ public class RazonCertificadoServiceImpl implements RazonCertificadoService {
     RazonCertificado saved = razonRepository.save(entity);
 
     auditoriaService.registrar(
-        "CREAR_RAZON_CERTIFICADO",
-        "RazonCertificado",
+        AuditoriaAcciones.CREAR_RAZON_CERTIFICADO,
+        AuditoriaTablas.RAZON_CERTIFICADO,
         saved.getIdRazon(),
         null,
         mapToAuditoria(saved), dto.getBibliotecaId());
@@ -94,8 +96,8 @@ public class RazonCertificadoServiceImpl implements RazonCertificadoService {
     RazonCertificado updated = razonRepository.save(entity);
 
     auditoriaService.registrar(
-        "ACTUALIZAR_RAZON_CERTIFICADO",
-        "RazonCertificado",
+        AuditoriaAcciones.ACTUALIZAR_RAZON_CERTIFICADO,
+        AuditoriaTablas.RAZON_CERTIFICADO,
         updated.getIdRazon(),
         anterior,
         mapToAuditoria(updated), dto.getBibliotecaId());
@@ -112,8 +114,8 @@ public class RazonCertificadoServiceImpl implements RazonCertificadoService {
     razonRepository.delete(entity);
     Long idBib = entity.getBiblioteca().getIdBiblioteca();
     auditoriaService.registrar(
-        "ELIMINAR_RAZON_CERTIFICADO",
-        "RazonCertificado",
+        AuditoriaAcciones.ELIMINAR_RAZON_CERTIFICADO,
+        AuditoriaTablas.RAZON_CERTIFICADO,
         id,
         anterior,
         null,

@@ -6,6 +6,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.users.PersonaRequest;
 import com.proyecto.fhce.library.dto.response.users.PersonaResponse;
 import com.proyecto.fhce.library.entities.Persona;
@@ -55,8 +57,8 @@ public class PersonaServiceImpl implements PersonaService {
     Persona saved = personaRepository.save(persona);
     PersonaResponse response = mapToResponse(saved);
     auditoriaService.registrar(
-        "CREAR",
-        "Personas",
+        AuditoriaAcciones.CREAR_PERSONA,
+        AuditoriaTablas.PERSONAS,
         saved.getId_persona(),
         null,
         response, null);
@@ -98,8 +100,8 @@ public class PersonaServiceImpl implements PersonaService {
     PersonaResponse valoresNuevos = mapToResponse(updated);
 
     auditoriaService.registrar(
-        "ACTUALIZAR",
-        "personas",
+        AuditoriaAcciones.ACTUALIZAR_PERSONA,
+        AuditoriaTablas.PERSONAS,
         updated.getId_persona(),
         valoresAnteriores,
         valoresNuevos, null);
@@ -117,8 +119,8 @@ public class PersonaServiceImpl implements PersonaService {
     personaRepository.delete(persona);
 
     auditoriaService.registrar(
-        "ELIMINAR",
-        "personas",
+        AuditoriaAcciones.ELIMINAR_PERSONA,
+        AuditoriaTablas.PERSONAS,
         persona.getId_persona(),
         valoresAnteriores,
         null, null);

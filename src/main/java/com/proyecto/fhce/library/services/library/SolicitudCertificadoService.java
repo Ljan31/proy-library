@@ -19,6 +19,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.CrearNotificacionRequest;
 import com.proyecto.fhce.library.dto.request.library.SolicitudCertificadoRequest;
 import com.proyecto.fhce.library.dto.response.library.SolicitudCertificadoResponse;
@@ -137,8 +139,8 @@ public class SolicitudCertificadoService {
     solicitud.setAtendidoPor(null);
     SolicitudCertificado saved = solicitudRepository.save(solicitud);
     auditoriaService.registrar(
-        "CREAR_SOLICITUD_CERTIFICADO",
-        "SolicitudesCertificado",
+        AuditoriaAcciones.CREAR_SOLICITUD_CERTIFICADO,
+        AuditoriaTablas.SOLICITUDES_CERTIFICADO,
         saved.getId(),
         null,
         mapAuditoria(saved), request.getBibliotecaId());
@@ -241,8 +243,8 @@ public class SolicitudCertificadoService {
 
     // Registrar auditoría
     auditoriaService.registrar(
-        "APROBAR_SOLICITUD_CERTIFICADO",
-        "SolicitudesCertificado",
+        AuditoriaAcciones.APROBAR_SOLICITUD_CERTIFICADO,
+        AuditoriaTablas.SOLICITUDES_CERTIFICADO,
         actualizada.getId(),
         valoresAnteriores,
         mapAuditoria(actualizada), solicitud.getBiblioteca().getIdBiblioteca());
@@ -320,8 +322,8 @@ public class SolicitudCertificadoService {
     SolicitudCertificado actualizada = solicitudRepository.save(solicitud);
 
     auditoriaService.registrar(
-        "RECHAZAR_SOLICITUD_CERTIFICADO",
-        "SolicitudesCertificado",
+        AuditoriaAcciones.RECHAZAR_SOLICITUD_CERTIFICADO,
+        AuditoriaTablas.SOLICITUDES_CERTIFICADO,
         actualizada.getId(),
         valoresAnteriores,
         mapAuditoria(actualizada), solicitud.getBiblioteca().getIdBiblioteca());

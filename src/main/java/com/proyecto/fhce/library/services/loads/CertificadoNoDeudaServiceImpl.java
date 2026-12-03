@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.apache.commons.lang3.StringUtils;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.loads.CertificadoRequest;
 import com.proyecto.fhce.library.dto.response.library.FormatoCertificadoResponse;
 import com.proyecto.fhce.library.dto.response.library.UserCertificadoResponse;
@@ -184,7 +186,7 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
     // saved.setPdf_generado("pdfPath"); // Reemplazar por la ruta real
     saved = certificadoRepository.save(saved);
 
-    auditoriaService.registrar("GENERAR_CERTIFICADO", "certificados_sin_deuda",
+    auditoriaService.registrar(AuditoriaAcciones.GENERAR_CERTIFICADO, AuditoriaTablas.CERTIFICADOS,
         saved.getIdCertificado(), null, "Certificado generado", request.getBibliotecaId());
     // 11. Retornar respuesta
     return mapToResponse(saved);
@@ -435,8 +437,8 @@ public class CertificadoNoDeudaServiceImpl implements CertificadoNoDeudaService 
 
     CertificadoNoDeuda actualizado = certificadoRepository.save(certificado);
     auditoriaService.registrar(
-        "ANULAR_CERTIFICADO",
-        "certificados_sin_deuda",
+        AuditoriaAcciones.ANULAR_CERTIFICADO,
+        AuditoriaTablas.CERTIFICADOS,
         actualizado.getIdCertificado(),
         "Estado: " + EstadoCertificado.VENCIDO,
         "Estado: " + EstadoCertificado.ANULADO, certificado.getBiblioteca().getIdBiblioteca());

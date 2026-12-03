@@ -7,6 +7,8 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.ReglasPrestamoDTO;
 import com.proyecto.fhce.library.dto.request.loads.ConfiguracionPrestamoRequestDTO;
 import com.proyecto.fhce.library.dto.response.loads.ConfiguracionPrestamoResponseDTO;
@@ -49,8 +51,8 @@ public class ConfiguracionPrestamoService {
     ConfiguracionPrestamo guardada = configuracionRepository.save(nueva);
 
     auditoriaService.registrar(
-        "CREAR",
-        "configuracion_prestamo",
+        AuditoriaAcciones.CREAR_CONFIGURACION_PRESTAMO,
+        AuditoriaTablas.CONFIGURACION_PRESTAMO,
         guardada.getIdConfig(),
         null,
         mapToAuditoria(guardada), request.getBibliotecaId());
@@ -68,8 +70,8 @@ public class ConfiguracionPrestamoService {
     mapper.actualizarEntidad(existente, request, biblioteca);
     Map<String, Object> datosNuevos = mapToAuditoria(existente);
     auditoriaService.registrar(
-        "ACTUALIZAR",
-        "configuracion_prestamo",
+        AuditoriaAcciones.ACTUALIZAR_CONFIGURACION_PRESTAMO,
+        AuditoriaTablas.CONFIGURACION_PRESTAMO,
         id,
         datosAnteriores,
         datosNuevos, existente.getBiblioteca().getIdBiblioteca());
@@ -82,8 +84,8 @@ public class ConfiguracionPrestamoService {
     configuracionRepository.delete(buscarConfiguracionOLanzarError(id));
     Long idBib = existente.getBiblioteca().getIdBiblioteca();
     auditoriaService.registrar(
-        "ELIMINAR",
-        "configuracion_prestamo",
+        AuditoriaAcciones.ELIMINAR_CONFIGURACION_PRESTAMO,
+        AuditoriaTablas.CONFIGURACION_PRESTAMO,
         id,
         existente.toString(),
         null, idBib);

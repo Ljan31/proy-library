@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.library.EdicionRequest;
 import com.proyecto.fhce.library.dto.response.library.EdicionResponse;
 import com.proyecto.fhce.library.dto.response.library.LibroSimpleResponse;
@@ -92,8 +94,8 @@ public class EdicionServiceImpl implements EdicionService {
           .getBiblioteca().getIdBiblioteca();
     }
     auditoriaService.registrar(
-        "CREAR_EDICION",
-        "Ediciones",
+        AuditoriaAcciones.CREAR_EDICION,
+        AuditoriaTablas.EDICIONES,
         guardada.getIdEdicion(),
         null,
         valoresNuevos, bibliotecaId);
@@ -147,8 +149,8 @@ public class EdicionServiceImpl implements EdicionService {
     EdicionResponse valoresNuevos = mapToResponse(actualizada);
 
     auditoriaService.registrar(
-        "ACTUALIZAR_EDICION",
-        "Ediciones",
+        AuditoriaAcciones.ACTUALIZAR_EDICION,
+        AuditoriaTablas.EDICIONES,
         actualizada.getIdEdicion(),
         valoresAnteriores,
         valoresNuevos,
@@ -209,8 +211,8 @@ public class EdicionServiceImpl implements EdicionService {
     }
     edicionRepository.delete(edicion);
     auditoriaService.registrar(
-        "ELIMINAR_EDICION",
-        "Ediciones",
+        AuditoriaAcciones.ELIMINAR_EDICION,
+        AuditoriaTablas.EDICIONES,
         edicion.getIdEdicion(),
         valoresAnteriores,
         null, idBib);

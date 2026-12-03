@@ -10,6 +10,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.AsignarEncargadoRequest;
 import com.proyecto.fhce.library.dto.response.BibliotecaEncargadoResponse;
 import com.proyecto.fhce.library.dto.response.users.UsuarioSimpleResponse;
@@ -84,8 +86,8 @@ public class BibliotecaEncargadoService {
     BibliotecaEncargado guardado = encargadoRepository.save(encargado);
 
     auditoriaService.registrar(
-        "ASIGNAR_ENCARGADO",
-        "biblioteca_encargados",
+        AuditoriaAcciones.ASIGNAR_ENCARGADO,
+        AuditoriaTablas.BIBLIOTECA_ENCARGADOS,
         guardado.getId(),
         null,
         String.format(
@@ -152,8 +154,8 @@ public class BibliotecaEncargadoService {
       }
     }
     auditoriaService.registrar(
-        "REMOVER_ENCARGADO",
-        "biblioteca_encargados",
+        AuditoriaAcciones.REMOVER_ENCARGADO,
+        AuditoriaTablas.BIBLIOTECA_ENCARGADOS,
         encargado.getId(),
         "Encargado activo",
         String.format(

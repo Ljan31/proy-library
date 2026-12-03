@@ -12,6 +12,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.proyecto.fhce.library.constant.AuditoriaAcciones;
+import com.proyecto.fhce.library.constant.AuditoriaTablas;
 import com.proyecto.fhce.library.dto.request.users.ChangePasswordRequest;
 import com.proyecto.fhce.library.dto.request.users.RegisterRequest;
 import com.proyecto.fhce.library.dto.request.users.RegisterRequestEst;
@@ -110,8 +112,8 @@ public class UserServiceImpl implements UserService {
     Usuario saved = usuarioRepository.save(usuario);
     UsuarioResponse response = mapToResponse(saved);
     auditoriaService.registrar(
-        "CREAR_USUARIO",
-        "usuarios",
+        AuditoriaAcciones.CREAR_USUARIO,
+        AuditoriaTablas.USUARIOS,
         saved.getId_usuario(),
         null,
         response, null);
@@ -186,8 +188,8 @@ public class UserServiceImpl implements UserService {
     UsuarioResponse response = mapToResponse(saved);
 
     auditoriaService.registrar(
-        "CREAR_EST",
-        "usuarios",
+        AuditoriaAcciones.CREAR_EST,
+        AuditoriaTablas.USUARIOS,
         saved.getId_usuario(),
         null,
         response, null);
@@ -236,8 +238,8 @@ public class UserServiceImpl implements UserService {
     UsuarioResponse valoresNuevos = mapToResponse(updated);
 
     auditoriaService.registrar(
-        "ACTUALIZAR_USUARIO",
-        "usuarios",
+        AuditoriaAcciones.ACTUALIZAR_USUARIO,
+        AuditoriaTablas.USUARIOS,
         updated.getId_usuario(),
         valoresAnteriores,
         valoresNuevos, null);
@@ -261,8 +263,8 @@ public class UserServiceImpl implements UserService {
     usuarioRepository.save(usuario);
 
     auditoriaService.registrar(
-        "CAMBIAR_PASSWORD",
-        "usuarios",
+        AuditoriaAcciones.CAMBIAR_PASSWORD,
+        AuditoriaTablas.USUARIOS,
         usuario.getId_usuario(),
         null,
         "El usuario cambió su contraseña", null);
@@ -299,8 +301,8 @@ public class UserServiceImpl implements UserService {
 
     usuarioRepository.save(usuario);
     auditoriaService.registrar(
-        "RESTABLECER_PASSWORD_ADMIN",
-        "usuarios",
+        AuditoriaAcciones.RESTABLECER_PASSWORD,
+        AuditoriaTablas.USUARIOS,
         usuario.getId_usuario(),
         null,
         "Un administrador restableció la contraseña del usuario", null);
@@ -316,8 +318,8 @@ public class UserServiceImpl implements UserService {
     Usuario actualizado = usuarioRepository.save(usuario);
 
     auditoriaService.registrar(
-        actualizado.isEnabled() ? "ACTIVAR_USUARIO" : "DESACTIVAR_USUARIO",
-        "usuarios",
+        actualizado.isEnabled() ? AuditoriaAcciones.ACTIVAR_USUARIO : AuditoriaAcciones.DESACTIVAR_USUARIO,
+        AuditoriaTablas.USUARIOS,
         actualizado.getId_usuario(),
         estadoAnterior ? "enabled=true" : "enabled=false",
         actualizado.isEnabled() ? "enabled=true" : "enabled=false", null);
@@ -340,8 +342,8 @@ public class UserServiceImpl implements UserService {
 
     usuarioRepository.delete(usuario);
     auditoriaService.registrar(
-        "ELIMINAR_USUARIO",
-        "usuarios",
+        AuditoriaAcciones.ELIMINAR_USUARIO,
+        AuditoriaTablas.USUARIOS,
         id,
         valoresAnteriores,
         null, null);
