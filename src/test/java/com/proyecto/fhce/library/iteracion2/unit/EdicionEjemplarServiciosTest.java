@@ -211,7 +211,7 @@ class EdicionEjemplarServiciosTest {
       assertThat(r.getEstadoEjemplar()).isEqualTo(EstadoEjemplar.DISPONIBLE);
       assertThat(r.getFechaAdquisicion()).isEqualTo(LocalDate.now());
       assertThat(r.getCodigoEjemplar()).isEqualTo("EJ-033");
-      verify(auditoriaService).registrar(eq("CREATE_EJEMPLAR"), eq("Ejemplares"), eq(33L), any(), any(), any());
+      verify(auditoriaService).registrar(eq("CREAR_EJEMPLAR"), eq("Ejemplares"), eq(33L), any(), any(), any());
     }
 
     @Test

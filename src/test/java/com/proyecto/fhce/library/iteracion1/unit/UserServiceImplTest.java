@@ -359,7 +359,7 @@ class UserServiceImplTest {
     assertThat(response.getTemporaryPassword()).hasSize(8);
     verify(passwordEncoder).encode(response.getTemporaryPassword());
     assertThat(est.getPassword()).isEqualTo("HASH_TEMPORAL");
-    verify(auditoriaService).registrar(eq("RESTABLECER_PASSWORD_ADMIN"), eq("usuarios"), eq(2L), isNull(), any(),
+    verify(auditoriaService).registrar(eq("RESTABLECER_PASSWORD"), eq("usuarios"), eq(2L), isNull(), any(),
         any());
   }
 

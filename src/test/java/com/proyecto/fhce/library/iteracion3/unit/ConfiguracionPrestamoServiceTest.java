@@ -104,7 +104,7 @@ class ConfiguracionPrestamoServiceTest {
     assertThat(r.getDiasPrestamoMax()).isEqualTo(7);
     assertThat(r.getEjemplaresMaxDomicilio()).isEqualTo(3);
     assertThat(r.getNombreBiblioteca()).isEqualTo("Central");
-    verify(auditoriaService).registrar(org.mockito.ArgumentMatchers.eq("CREAR"),
+    verify(auditoriaService).registrar(org.mockito.ArgumentMatchers.eq("CREAR_CONFIGURACION_PRESTAMO"),
         org.mockito.ArgumentMatchers.eq("configuracion_prestamo"),
         org.mockito.ArgumentMatchers.eq(10L), isNull(), any(), any());
   }
@@ -175,7 +175,8 @@ class ConfiguracionPrestamoServiceTest {
     service.eliminar(10L);
 
     verify(repo).delete(c);
-    verify(auditoriaService).registrar(org.mockito.ArgumentMatchers.eq("ELIMINAR"), any(), anyLong(), any(),
+    verify(auditoriaService).registrar(org.mockito.ArgumentMatchers.eq("ELIMINAR_CONFIGURACION_PRESTAMO"), any(),
+        anyLong(), any(),
         isNull(), any());
   }
 
