@@ -162,7 +162,7 @@ class BibliotecaEncargadoServiceTest {
     assertThat(response.getActivo()).isTrue();
     assertThat(response.getFechaAsignacion()).isNotNull();
     assertThat(response.getUsuario().getUsername()).isEqualTo("bib");
-    verify(auditoriaService).registrar(eq("ASIGNAR_ENCARGADO"), eq("biblioteca_encargados"), eq(50L), isNull(), any(),
+    verify(auditoriaService).registrar(eq("ASIGNAR_ENCARGADO"), eq("Biblioteca_encargados"), eq(50L), isNull(), any(),
         any());
   }
 
@@ -200,7 +200,7 @@ class BibliotecaEncargadoServiceTest {
     verify(encargadoRepository).desactivarEncargado(eq(1L), eq(2L), any(LocalDateTime.class));
     assertThat(auxiliar.getRoles()).extracting(r -> r.getName()).doesNotContain("ROLE_AUXILIAR");
     verify(usuarioRepository).save(auxiliar);
-    verify(auditoriaService).registrar(eq("REMOVER_ENCARGADO"), eq("biblioteca_encargados"), eq(60L), any(), any(),
+    verify(auditoriaService).registrar(eq("REMOVER_ENCARGADO"), eq("Biblioteca_encargados"), eq(60L), any(), any(),
         any());
   }
 
