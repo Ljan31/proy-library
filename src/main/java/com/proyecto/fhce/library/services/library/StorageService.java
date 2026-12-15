@@ -6,8 +6,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Optional;
 import java.util.UUID;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
@@ -16,20 +21,43 @@ import org.springframework.web.multipart.MultipartFile;
 import com.proyecto.fhce.library.config.StorageProperties;
 import com.proyecto.fhce.library.enums.TipoArchivo;
 import com.proyecto.fhce.library.exception.ResourceNotFoundException;
+import com.proyecto.fhce.library.services.library.storage.CloudinaryUrl;
+import com.proyecto.fhce.library.services.library.storage.FileDownloader;
+import com.proyecto.fhce.library.services.library.storage.HttpFileDownloader;
+import com.proyecto.fhce.library.services.library.storage.RemoteFileStore;
 
 @Service
 public class StorageService {
+  private static final Logger log = LoggerFactory.getLogger(StorageService.class);
 
   private final StorageProperties properties;
+  /**
+   * Vacío cuando app.storage.cloudinary.enabled=false: todo se guarda en disco,
+   * como siempre.
+   */
+  private final Optional<RemoteFileStore> remote;
+  private final FileDownloader downloader;
 
-  public StorageService(StorageProperties properties) {
+  @Autowired
+  public StorageService(StorageProperties properties, Optional<RemoteFileStore> remote) {
+    this(properties, remote, HttpFileDownloader.forCloudinary(properties.getCloudinary().getMaxDownloadMb()));
+  }
+
+  public StorageService(StorageProperties properties, Optional<RemoteFileStore> remote,
+      FileDownloader downloader) {
     this.properties = properties;
+    this.remote = remote;
+    this.downloader = downloader;
   }
 
   public String guardar(TipoArchivo tipo, MultipartFile archivo) {
     StorageProperties.TipoStorage config = obtenerConfig(tipo);
 
     validarArchivo(archivo, tipo);
+
+    if (usaRemoto(tipo)) {
+      return guardarRemoto(tipo, archivo);
+    }
 
     Path rutaBase = Paths.get(config.getRutaBase()).toAbsolutePath().normalize();
     crearDirectorioSiNoExiste(rutaBase);
@@ -129,6 +157,13 @@ public class StorageService {
     if (urlRelativa == null || urlRelativa.isBlank())
       return;
 
+    // Archivos ya guardados en Cloudinary (URL absoluta). Los antiguos en disco
+    // siguen la ruta de siempre.
+    if (CloudinaryUrl.isCloudinaryUrl(urlRelativa)) {
+      eliminarRemoto(urlRelativa, tipo);
+      return;
+    }
+
     StorageProperties.TipoStorage config = obtenerConfig(tipo);
 
     if (!urlRelativa.startsWith(config.getUrlBase()))
@@ -166,6 +201,10 @@ public class StorageService {
    * @param tipo        tipo de archivo para resolver la ruta base
    */
   public byte[] cargarEnMemoria(String urlRelativa, TipoArchivo tipo) {
+    if (CloudinaryUrl.isCloudinaryUrl(urlRelativa)) {
+      return descargarRemoto(urlRelativa, tipo);
+    }
+
     StorageProperties.TipoStorage config = obtenerConfig(tipo);
 
     if (!urlRelativa.startsWith(config.getUrlBase()))
@@ -192,6 +231,10 @@ public class StorageService {
 
     if (urlRelativa == null || urlRelativa.isBlank()) {
       throw new RuntimeException("La URL del archivo está vacía");
+    }
+
+    if (CloudinaryUrl.isCloudinaryUrl(urlRelativa)) {
+      return resourceRemoto(urlRelativa, tipo);
     }
 
     String urlBase = config.getUrlBase();
@@ -229,5 +272,89 @@ public class StorageService {
           "No se pudo crear el recurso: " + urlRelativa,
           e);
     }
+  }
+
+  // ── Almacenamiento remoto (Cloudinary, opcional) ──────────────────────────
+
+  private boolean usaRemoto(TipoArchivo tipo) {
+    return remote.isPresent() && properties.getCloudinary().isEnabled()
+        && properties.getCloudinary().incluye(tipo.name().toLowerCase());
+  }
+
+  private String guardarRemoto(TipoArchivo tipo, MultipartFile archivo) {
+    String clave = tipo.name().toLowerCase();
+    String recurso = CloudinaryUrl.resourceTypeFor(archivo.getContentType());
+    String ext = CloudinaryUrl.safeExtension(archivo.getOriginalFilename(), archivo.getContentType());
+    String publicId = CloudinaryUrl.publicId(properties.getCloudinary().getFolder(), clave,
+        UUID.randomUUID().toString(), ext, recurso);
+
+    byte[] contenido;
+    try {
+      contenido = archivo.getBytes();
+    } catch (IOException e) {
+      throw new RuntimeException("Error al guardar archivo", e);
+    }
+
+    String url = remote.get().upload(contenido, publicId, recurso);
+    if (!CloudinaryUrl.isCloudinaryUrl(url)) {
+      throw new RuntimeException("El almacenamiento remoto devolvió una URL no válida");
+    }
+    return url;
+  }
+
+  /**
+   * Mismo criterio que el almacenamiento local: una URL de otro tipo se ignora
+   * sin error.
+   */
+  private void eliminarRemoto(String url, TipoArchivo tipo) {
+    Optional<CloudinaryUrl.Ref> ref = CloudinaryUrl.parse(url);
+    if (ref.isEmpty() || !tipo.name().toLowerCase().equals(ref.get().tipoSegment())) {
+      return;
+    }
+    if (remote.isEmpty()) {
+      log.warn("No se eliminó el archivo remoto de tipo {}: Cloudinary está deshabilitado (queda huérfano)", tipo);
+      return;
+    }
+    try {
+      remote.get().delete(ref.get().publicId(), ref.get().resourceType());
+    } catch (RuntimeException e) {
+      // Un fallo de red al borrar no debe romper la operación de negocio ya
+      // realizada.
+      log.warn("No se pudo eliminar el archivo remoto de tipo {}: {}", tipo, e.getMessage());
+    }
+  }
+
+  private CloudinaryUrl.Ref referenciaRemota(String url, TipoArchivo tipo) {
+    return CloudinaryUrl.parse(url)
+        .filter(r -> tipo.name().toLowerCase().equals(r.tipoSegment()))
+        .orElseThrow(() -> new RuntimeException("URL no corresponde al tipo: " + tipo));
+  }
+
+  private byte[] descargarRemoto(String url, TipoArchivo tipo) {
+    referenciaRemota(url, tipo);
+    try {
+      return downloader.download(url);
+    } catch (IOException e) {
+      throw new RuntimeException("No se pudo leer el archivo: " + url, e);
+    }
+  }
+
+  private Resource resourceRemoto(String url, TipoArchivo tipo) {
+    CloudinaryUrl.Ref ref = referenciaRemota(url, tipo);
+    byte[] contenido;
+    try {
+      contenido = downloader.download(url);
+    } catch (HttpFileDownloader.NotFound e) {
+      throw new ResourceNotFoundException("Archivo no encontrado: " + url);
+    } catch (IOException e) {
+      throw new RuntimeException("No se pudo crear el recurso: " + url, e);
+    }
+    final String nombre = ref.fileName();
+    return new ByteArrayResource(contenido) {
+      @Override
+      public String getFilename() {
+        return nombre;
+      }
+    };
   }
 }

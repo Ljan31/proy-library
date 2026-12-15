@@ -1,0 +1,50 @@
+### Variables (VS Code REST Client / IntelliJ HTTP Client)
+@host = http://localhost:8080
+@token = <JWT de un usuario ROLE_ADMIN>
+
+### 1. Solicitar backup  -> 202 {data.operationId}
+POST {{host}}/api/backups
+Authorization: Bearer {{token}}
+
+### 2. Estado de la operación
+GET {{host}}/api/backups/operations/{{operationId}}
+Authorization: Bearer {{token}}
+
+### 3. Listar (paginado, filtro por estado)
+GET {{host}}/api/backups?status=COMPLETED&page=0&size=20
+Authorization: Bearer {{token}}
+
+### 4. Detalle
+GET {{host}}/api/backups/1
+Authorization: Bearer {{token}}
+
+### 5. Verificar integridad -> 202
+POST {{host}}/api/backups/1/verify
+Authorization: Bearer {{token}}
+
+### 6. Descargar artefacto (DATABASE | FILES | MANIFEST | CHECKSUMS)
+GET {{host}}/api/backups/1/download?artifact=MANIFEST
+Authorization: Bearer {{token}}
+
+### 7. Restaurar en BASE AISLADA -> 202. "confirmation" = code exacto del backup
+POST {{host}}/api/backups/1/restore
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "confirmation": "backup-20261023-040000-a81f" }
+
+### 8. Cancelar (solo si sigue QUEUED)
+POST {{host}}/api/backups/operations/{{operationId}}/cancel
+Authorization: Bearer {{token}}
+
+### 9. Eliminar (respeta retención) -> 409 si es la última copia válida
+DELETE {{host}}/api/backups/1
+Authorization: Bearer {{token}}
+
+### 10. Configuración no sensible / salud
+GET {{host}}/api/backups/config
+Authorization: Bearer {{token}}
+
+###
+GET {{host}}/api/backups/health
+Authorization: Bearer {{token}}
